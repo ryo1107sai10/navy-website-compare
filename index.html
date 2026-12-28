@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>NAVY's BAR 比較ハブ｜5パターン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+JP:wght@600;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#071527;--navy2:#0b2242;--navy3:#12315e;
+  --gold:#c9a45c;--gold2:#e6c98a;--cream:#f6efe0;--white:#fffdf7;
+  --ink:#1b2739;--mut:#5c6a7d;--line:#ddd3bd;
+  --bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+html{scroll-behavior:smooth}
+body{font-family:"Zen Kaku Gothic New",sans-serif;background:var(--navy);color:var(--cream);line-height:1.75;padding-bottom:var(--bottom)}
+a{color:inherit}
+.serif{font-family:"Noto Serif JP",serif}
+.en{font-family:"Cinzel",serif;letter-spacing:.18em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(900px 480px at 85% -10%,rgba(201,164,92,.28),transparent 60%),
+  radial-gradient(700px 500px at -10% 110%,rgba(38,92,160,.5),transparent 60%),
+  linear-gradient(160deg,#0a1f3d,#071527 70%)}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.rope{height:10px;background:repeating-linear-gradient(45deg,var(--gold) 0 8px,#8a6c33 8px 16px);opacity:.85}
+.hero-in{padding:56px 0 48px;text-align:center;position:relative}
+.anchor{width:44px;height:44px;margin:0 auto 14px;color:var(--gold2)}
+.eyebrow{font-size:12px;letter-spacing:.34em;color:var(--gold2);font-weight:700}
+h1{font-family:"Cinzel",serif;font-size:clamp(44px,9vw,84px);letter-spacing:.1em;line-height:1.1;color:var(--white);margin:10px 0 4px}
+h1 .apos{color:var(--gold2)}
+.hero-sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(18px,3.4vw,24px);color:#cdd9ec}
+.hero-lead{max-width:640px;margin:22px auto 0;font-size:15px;color:#dbe4f2}
+.hero-lead b{color:var(--gold2)}
+.badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(230,201,138,.55);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;color:var(--cream);background:rgba(255,255,255,.05)}
+.badge svg{width:16px;height:16px;color:var(--gold2)}
+.badge b{color:var(--gold2);font-size:15px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:12px 26px;border-radius:999px;font-weight:900;font-size:15px;text-decoration:none}
+.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241a05;box-shadow:0 10px 26px rgba(201,164,92,.35)}
+.btn-line{border:1px solid rgba(246,239,224,.5);color:var(--cream)}
+.btn:active{transform:translateY(1px)}
+
+/* fact band */
+.facts{background:var(--white);color:var(--ink)}
+.facts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.fact{padding:24px 18px;text-align:center;border-left:1px solid var(--line)}
+.fact:first-child{border-left:none}
+.fact .k{font-size:11px;letter-spacing:.22em;color:var(--mut);font-weight:700}
+.fact .v{font-family:"Noto Serif JP",serif;font-weight:900;font-size:clamp(19px,3.4vw,27px);color:var(--navy2);line-height:1.35;margin-top:4px}
+.fact .v small{font-size:13px}
+.fact .s{font-size:12.5px;color:var(--mut)}
+.fact .v .hl{color:#a87f2e}
+
+/* sections */
+section{padding:64px 0}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 36px}
+.sec-head .en{font-size:12px;color:var(--gold2);font-weight:700}
+.sec-head h2{font-family:"Noto Serif JP",serif;font-weight:900;font-size:clamp(26px,5vw,38px);color:var(--white);margin-top:8px;line-height:1.45}
+.sec-head p{font-size:14.5px;color:#c3d0e4;margin-top:12px}
+.rule{width:64px;height:2px;background:var(--gold);margin:18px auto 0;position:relative}
+.rule::after{content:"";position:absolute;left:50%;top:-3px;width:8px;height:8px;background:var(--navy);border:1.5px solid var(--gold);transform:translateX(-50%) rotate(45deg)}
+
+/* why */
+.why{background:linear-gradient(180deg,#081a33,#071527)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.why-card{background:rgba(255,255,255,.045);border:1px solid rgba(230,201,138,.28);border-radius:18px;padding:26px 24px}
+.why-card .num{font-family:"Cinzel",serif;color:var(--gold2);font-size:15px;letter-spacing:.2em}
+.why-card h3{font-family:"Noto Serif JP",serif;font-size:19px;color:var(--white);margin:10px 0 8px;line-height:1.55}
+.why-card p{font-size:14px;color:#c3d0e4}
+
+/* gallery */
+.chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-bottom:34px}
+.chip{min-height:40px;padding:8px 18px;border-radius:999px;border:1px solid rgba(230,201,138,.5);color:var(--cream);text-decoration:none;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;gap:7px}
+.chip b{color:var(--gold2);font-family:"Cinzel",serif}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{background:var(--white);color:var(--ink);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 22px 50px rgba(0,0,0,.4)}
+.card.wide{grid-column:1/-1}
+.prev{position:relative;min-height:230px;padding:30px 30px 26px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.prev .pno{position:absolute;top:20px;left:26px;font-family:"Cinzel",serif;font-size:13px;letter-spacing:.3em;font-weight:700}
+.prev .ptag{position:absolute;top:18px;right:22px;font-size:11.5px;font-weight:900;padding:5px 12px;border-radius:999px}
+.prev h3{font-family:"Noto Serif JP",serif;font-weight:900;font-size:clamp(24px,4.4vw,34px);line-height:1.45;position:relative}
+.prev .pen{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17px;position:relative;margin-top:2px}
+.prev .deco{position:absolute;pointer-events:none}
+/* p1 lounge */
+.p1{background:radial-gradient(520px 300px at 90% 0%,rgba(201,164,92,.45),transparent 60%),linear-gradient(150deg,#12315e,#071527 75%);color:var(--cream)}
+.p1 .pno,.p1 .pen{color:var(--gold2)} .p1 .ptag{background:var(--gold);color:#241a05}
+.p1 .deco{right:-30px;top:-30px;width:210px;height:210px;border:1px solid rgba(230,201,138,.5);border-radius:50%}
+.p1 .deco::after{content:"";position:absolute;inset:26px;border:1px solid rgba(230,201,138,.35);border-radius:50%}
+/* p2 marine */
+.p2{background:linear-gradient(180deg,#eaf3fb,#cfe4f5);color:#0d2c52}
+.p2 .pno{color:#1d5f9e}.p2 .pen{color:#1d5f9e}.p2 .ptag{background:#0d2c52;color:#fff}
+.p2 .deco{left:0;right:0;top:52px;height:26px;background:repeating-linear-gradient(90deg,#0d2c52 0 34px,#fff 34px 68px);opacity:.9}
+.p2 .deco::after{content:"";position:absolute;left:0;right:0;top:34px;height:3px;background:#c0392b}
+/* p3 party */
+.p3{background:radial-gradient(480px 280px at 10% 0%,rgba(255,196,86,.5),transparent 60%),linear-gradient(150deg,#2b1a4d,#12082b 78%);color:#fdf3ff}
+.p3 .pno,.p3 .pen{color:#f3c969}.p3 .ptag{background:#f3c969;color:#2b1a4d}
+.p3 .deco{right:26px;top:58px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#cfd8ff 45%,#7d8fd6);opacity:.9;box-shadow:0 0 40px rgba(190,205,255,.7)}
+/* p4 after work */
+.p4{background:linear-gradient(160deg,#fdf8ec,#f3e7cd);color:#33302a}
+.p4 .pno{color:#a87f2e}.p4 .pen{color:#8a6c33}.p4 .ptag{background:#33302a;color:#fdf8ec}
+.p4 .deco{right:0;top:0;bottom:0;width:14px;background:repeating-linear-gradient(180deg,#c9a45c 0 22px,#33302a 22px 44px)}
+/* p5 recruit */
+.p5{background:linear-gradient(150deg,#0e2a52,#071527 80%);color:#fff}
+.p5 .pno,.p5 .pen{color:#ff9db4}.p5 .ptag{background:#e75480;color:#fff}
+.p5 .deco{right:-14px;bottom:-46px;font-family:"Cinzel",serif;font-size:150px;font-weight:700;color:rgba(255,255,255,.07);line-height:1}
+.card-body{padding:24px 28px 28px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card-body .for{font-size:13px;font-weight:900;color:#a87f2e;letter-spacing:.06em}
+.card-body p{font-size:14.5px;color:#3d4a5e}
+.points{list-style:none;display:grid;gap:7px;font-size:13.5px;color:#3d4a5e}
+.points li{display:flex;gap:9px;align-items:flex-start}
+.points svg{width:17px;height:17px;margin-top:3px;color:#a87f2e}
+.open{margin-top:auto;padding-top:8px}
+.open a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;border-radius:14px;background:var(--navy2);color:#fff;font-weight:900;font-size:15px;text-decoration:none}
+.open a svg{width:18px;height:18px;color:var(--gold2)}
+.open a:active{background:var(--navy3)}
+
+/* compare */
+.compare{background:var(--white);color:var(--ink)}
+.compare .sec-head h2{color:var(--navy2)}
+.compare .sec-head p{color:var(--mut)}
+.compare .rule::after{background:var(--white)}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:64px 1.2fr 1.6fr 1fr;gap:16px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:18px 20px;text-decoration:none;background:#fff}
+.row .rn{font-family:"Cinzel",serif;font-weight:700;font-size:22px;color:#a87f2e;text-align:center}
+.row h3{font-family:"Noto Serif JP",serif;font-size:17px;color:var(--navy2);line-height:1.5}
+.row p{font-size:13.5px;color:var(--mut)}
+.row .go{justify-self:end;display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:13.5px;color:var(--navy2);white-space:nowrap}
+.row .go svg{width:16px;height:16px;color:#a87f2e}
+
+/* info */
+.info-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:stretch}
+.info-card{background:rgba(255,255,255,.045);border:1px solid rgba(230,201,138,.3);border-radius:20px;padding:30px}
+.info-card h3{font-family:"Noto Serif JP",serif;color:var(--white);font-size:21px;margin-bottom:18px}
+dl{display:grid;gap:0}
+dl>div{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:12px 0;border-top:1px solid rgba(246,239,224,.14);font-size:14.5px}
+dl>div:first-child{border-top:none;padding-top:0}
+dt{color:var(--gold2);font-weight:900;font-size:13px;letter-spacing:.08em;padding-top:2px}
+dd{color:#e6edf7}
+dd a{color:var(--gold2);font-weight:700}
+.price-big{font-family:"Noto Serif JP",serif;font-size:clamp(30px,5.4vw,42px);font-weight:900;color:var(--white);line-height:1.3}
+.price-big small{font-size:15px;color:var(--gold2)}
+.price-note{font-size:14px;color:#c3d0e4;margin-top:8px}
+.info-card .btn{margin-top:20px;width:100%;justify-content:center}
+footer{border-top:1px solid rgba(230,201,138,.3);padding:34px 0 44px;text-align:center;font-size:13px;color:#93a5bf}
+footer .en{color:var(--gold2);font-size:14px}
+footer a{color:#c3d0e4}
+
+@media(max-width:820px){
+  .facts-grid{grid-template-columns:1fr 1fr}
+  .fact{border-top:1px solid var(--line)}
+  .fact:nth-child(-n+2){border-top:none}
+  .fact:nth-child(odd){border-left:none}
+  .why-grid,.cards,.info-grid{grid-template-columns:1fr}
+  .row{grid-template-columns:48px 1fr;gap:6px 14px}
+  .row p{grid-column:2}
+  .row .go{grid-column:2;justify-self:start;margin-top:4px}
+  section{padding:48px 0}
+  .prev{min-height:200px;padding:26px 22px 22px}
+  .card-body{padding:22px}
+  .info-card{padding:24px 22px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="rope"></div>
+  <div class="wrap hero-in">
+    <svg class="anchor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.4"/><path d="M12 7.4V21M5 13H2.6a9.4 9.4 0 0 0 18.8 0H19M5 13l-1.6-2.6M5 13l2.8-.4M19 13l1.6-2.6M19 13l-2.8-.4M8.5 10.5h7"/></svg>
+    <p class="eyebrow">SAKURAGICHO ・ YOKOHAMA</p>
+    <h1>NAVY<span class="apos">’</span>S BAR</h1>
+    <p class="hero-sub">— Marine Lounge, one minute from the station —</p>
+    <p class="hero-lead">桜木町駅から徒歩1分。マリンルックのキャストと、<b>高級ラウンジのようなゴージャスな内装</b>で迎える、桜木町エリア最大級のガールズバー。<br>その魅力を伝えるホームページ案を、<b>5つの切り口</b>で見比べられます。</p>
+    <div class="badges">
+      <span class="badge"><svg class="ic" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/></svg>桜木町ランキング <b>3位</b>（1,570pt）</span>
+      <span class="badge"><svg class="ic" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8L12 3z"/></svg>口コミ5件・満足度 <b>★5</b></span>
+      <span class="badge"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V9M4 9a8 8 0 0 1 16 0v11M2 20h20M12 9v11"/></svg>カウンター <b>30席</b></span>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="#patterns"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg>5パターンを見比べる</a>
+      <a class="btn btn-line" href="tel:07065599501"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>070-6559-9501</a>
+    </div>
+  </div>
+</header>
+
+<div class="facts">
+  <div class="wrap facts-grid">
+    <div class="fact"><p class="k">CHARGE</p><p class="v">60分 <span class="hl">3,000</span><small>円</small></p><p class="s">明朗な時間制</p></div>
+    <div class="fact"><p class="k">FIRST VISIT</p><p class="v">初回 <span class="hl">2,000</span><small>円（込）</small></p><p class="s">21:00までのご来店</p></div>
+    <div class="fact"><p class="k">OPEN</p><p class="v">19:00<small> 〜 LAST</small></p><p class="s">無休</p></div>
+    <div class="fact"><p class="k">ACCESS</p><p class="v">桜木町駅 <span class="hl">徒歩1分</span></p><p class="s">モナコアベニュー 8F</p></div>
+  </div>
+</div>
+
+<section class="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="en">WHY A WEBSITE</p>
+      <h2>ポケパラで見つけたお客様を、<br>「この店に行きたい」に変える場所</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <p class="num">01</p>
+        <h3>ランキング3位の実力を、<br>店の世界観で裏づける</h3>
+        <p>桜木町ランキング3位・口コミ満足度★5という評価は、ポケパラの中では他店と横並びの数字です。自社サイトなら、マリンルックとゴージャスな内装という店本来の空気ごと、その評価の理由を伝えられます。</p>
+      </div>
+      <div class="why-card">
+        <p class="num">02</p>
+        <h3>「駅徒歩1分・60分3,000円」を、<br>迷う前に届ける</h3>
+        <p>初回21:00まで2,000円（込）という入りやすさと、駅から1分という近さは、仕事帰りの一杯を決める決め手です。検索やSNSから直接たどり着けるページがあれば、その一押しが来店前に届きます。</p>
+      </div>
+      <div class="why-card">
+        <p class="num">03</p>
+        <h3>団体・カラオケ・採用まで、<br>用途ごとに受け止める</h3>
+        <p>カウンター30席の広さは団体利用に、キャストの魅力はファンづくりに、体入5,000円以上は採用に。それぞれの入口を一つのサイトに束ねれば、ポケパラだけでは拾いきれないお客様と働きたい人を受け止められます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="patterns">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="en">FIVE PATTERNS</p>
+      <h2>同じ店、5つの顔。<br>気になる案を開いて見比べてください</h2>
+      <p>どの案も、店の事実・料金は共通です。違うのは「誰に、どんな気持ちで来てもらうか」という切り口だけです。</p>
+      <div class="rule"></div>
+    </div>
+
+    <nav class="chips" aria-label="パターン一覧">
+      <a class="chip" href="#card-1"><b>1</b>ラウンジ・初回案内</a>
+      <a class="chip" href="#card-2"><b>2</b>マリン・キャスト</a>
+      <a class="chip" href="#card-3"><b>3</b>団体・カラオケ</a>
+      <a class="chip" href="#card-4"><b>4</b>仕事帰り・1人で</a>
+      <a class="chip" href="#card-5"><b>5</b>採用・働く</a>
+    </nav>
+
+    <div class="cards">
+      <!-- 1 -->
+      <article class="card" id="card-1">
+        <div class="prev p1">
+          <span class="deco"></span>
+          <span class="pno">PATTERN 01</span><span class="ptag">王道・初回案内</span>
+          <h3>ネイビー×ゴールドの<br>ラウンジへようこそ</h3>
+          <p class="pen">The Lounge — first visit guide</p>
+        </div>
+        <div class="card-body">
+          <p class="for">こんな方に：初めての来店を検討している方</p>
+          <p>高級ラウンジのような内装の格をそのままに、初回2,000円（込）・21:00までという入り口を最初に示す王道案。「敷居が高そう」という不安を、料金の明朗さでほどきます。</p>
+          <ul class="points">
+            <li><svg class="ic" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>初回料金と流れを冒頭で案内</li>
+            <li><svg class="ic" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>ランキング3位・★5の信頼感を前面に</li>
+          </ul>
+          <div class="open"><a href="pattern-1-lounge/">パターン1を開く<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="card" id="card-2">
+        <div class="prev p2">
+          <span class="deco"></span>
+          <span class="pno">PATTERN 02</span><span class="ptag">キャストファン</span>
+          <h3>マリンルックの<br>キャストに会いに行く</h3>
+          <p class="pen">Marine cast — meet the crew</p>
+        </div>
+        <div class="card-body">
+          <p class="for">こんな方に：キャスト目当てで通いたい方</p>
+          <p>店名そのものの「NAVY」を、マリンルックの世界観として押し出す案。白とネイビーの爽やかさで、キャスト一人ひとりへの「推し」につながる入口を作ります。</p>
+          <ul class="points">
+            <li><svg class="ic" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>マリンボーダーと錨のモチーフで統一</li>
+            <li><svg class="ic" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>リピート来店の理由をキャストに置く</li>
+          </ul>
+          <div class="open"><a href="pattern-2-cast/">パターン2を開く<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="card" id="card-3">
+        <div class="prev p3">
+          <span class="deco"></span>
+          <span class="pno">PATTERN 03</span><span class="ptag">団体・カラオケ</span>
+          <h3>30席の広さで、<br>みんなで騒げる夜を</h3>
+          <p class="pen">Party floor — groups &amp; karaoke</p>
+        </div>
+        <div class="card-body">
+          <p class="for">こんな方に：飲み会の二次会・団体利用の方</p>
+          <p>桜木町エリア最大級、カウンター30席という規模を主役にする案。カラオケで盛り上がる夜のイメージを前面に出し、幹事さんが「ここなら入れる」と判断できる材料を揃えます。</p>
+          <ul class="points">
+            <li><svg class="ic" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>席数と広さを最初に伝える構成</li>
+            <li><svg class="ic" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>電話予約への導線を太く</li>
+          </ul>
+          <div class="open"><a href="pattern-3-groups/">パターン3を開く<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+      </article>
+
+      <!-- 4 -->
+      <article class="card" id="card-4">
+        <div class="prev p4">
+          <span class="deco"></span>
+          <span class="pno">PATTERN 04</span><span class="ptag">仕事帰り・1人で</span>
+          <h3>駅から1分、<br>帰る前に一杯だけ</h3>
+          <p class="pen">After work — your quiet hour</p>
+        </div>
+        <div class="card-body">
+          <p class="for">こんな方に：仕事帰りに気軽に寄りたい方</p>
+          <p>桜木町駅徒歩1分、19:00オープン、60分3,000円。条件の「軽さ」をそのままデザインの軽さにした案で、1人でも入りやすい空気を伝えます。</p>
+          <ul class="points">
+            <li><svg class="ic" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>「徒歩1分・60分」を繰り返し提示</li>
+            <li><svg class="ic" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>無休・LASTまでで、遅い時間も安心</li>
+          </ul>
+          <div class="open"><a href="pattern-4-after-work/">パターン4を開く<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+      </article>
+
+      <!-- 5 -->
+      <article class="card wide" id="card-5">
+        <div class="prev p5">
+          <span class="deco">5</span>
+          <span class="pno">PATTERN 05</span><span class="ptag">採用・働く</span>
+          <h3>マリンルックで働く、<br>体入5,000円以上から</h3>
+          <p class="pen">Join us — work at NAVY’S BAR</p>
+        </div>
+        <div class="card-body">
+          <p class="for">こんな方に：働く場所を探している方</p>
+          <p>来店案内ではなく「働く側」への案内。桜木町駅徒歩1分の通いやすさと、体入5,000円以上という条件を最初に示し、応募のハードルを下げます。お客様向けサイトと並べて、採用の入口として使えます。</p>
+          <ul class="points">
+            <li><svg class="ic" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>体入条件とアクセスを冒頭に</li>
+            <li><svg class="ic" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>電話での問い合わせ導線を明確に</li>
+          </ul>
+          <div class="open"><a href="pattern-5-recruit/">パターン5を開く<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="compare">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="en" style="color:#a87f2e">AT A GLANCE</p>
+      <h2>5案の違いを、一覧で</h2>
+      <p>行をタップすると、そのパターンが開きます。</p>
+      <div class="rule"></div>
+    </div>
+    <div class="rows">
+      <a class="row" href="pattern-1-lounge/"><span class="rn">01</span><h3>ラウンジ・初回案内</h3><p>ネイビー×ゴールドの格と、初回2,000円（込）の明朗さ。新規のお客様の「最初の一歩」担当。</p><span class="go">開く<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="row" href="pattern-2-cast/"><span class="rn">02</span><h3>マリン・キャストファン</h3><p>マリンルックの世界観でキャストへの愛着を育てる、リピーターづくり担当。</p><span class="go">開く<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="row" href="pattern-3-groups/"><span class="rn">03</span><h3>広い店内・団体・カラオケ</h3><p>30席・エリア最大級の規模を伝える、二次会・団体予約の受け皿担当。</p><span class="go">開く<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="row" href="pattern-4-after-work/"><span class="rn">04</span><h3>仕事帰り・気軽に1人で</h3><p>駅徒歩1分・60分3,000円の軽さで、平日のふらっと来店を増やす担当。</p><span class="go">開く<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="row" href="pattern-5-recruit/"><span class="rn">05</span><h3>採用・働く</h3><p>体入5,000円以上と通いやすさで応募を受け止める、採用担当。</p><span class="go">開く<svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="en">SHOP INFORMATION</p>
+      <h2>お店の事実・料金</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>NAVY’S BAR</h3>
+        <dl>
+          <div><dt>住所</dt><dd>神奈川県横浜市中区花咲町1-45<br>モナコアベニュー 8F</dd></div>
+          <div><dt>アクセス</dt><dd>桜木町駅 徒歩1分</dd></div>
+          <div><dt>営業時間</dt><dd>19:00 〜 LAST（無休）</dd></div>
+          <div><dt>席数</dt><dd>カウンター30席（桜木町エリア最大級）</dd></div>
+          <div><dt>電話</dt><dd><a href="tel:07065599501">070-6559-9501</a></dd></div>
+          <div><dt>掲載</dt><dd><a href="https://www.pokepara.jp/kanagawa/m21/a10301/shop22388/" target="_blank" rel="noopener">ポケパラ 店舗ページ</a>（桜木町ランキング3位・1,570pt／口コミ5件・満足度★5）</dd></div>
+        </dl>
+      </div>
+      <div class="info-card">
+        <h3>料金</h3>
+        <p class="price-big">60分 3,000<small>円</small></p>
+        <p class="price-note">初めての方は、21:00までのご来店で<br><b style="color:var(--gold2)">初回 2,000円（込）</b>。</p>
+        <p class="price-note">働きたい方は、体入5,000円以上からご相談ください。</p>
+        <a class="btn btn-gold" href="tel:07065599501"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>電話する 070-6559-9501</a>
+        <a class="btn btn-line" href="https://www.pokepara.jp/kanagawa/m21/a10301/shop22388/" target="_blank" rel="noopener">ポケパラで見る<svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="en">NAVY’S BAR — SAKURAGICHO</p>
+    <p style="margin-top:8px">神奈川県横浜市中区花咲町1-45 モナコアベニュー8F／桜木町駅徒歩1分／19:00〜LAST・無休<br>
+    <a href="tel:07065599501">070-6559-9501</a>　・　<a href="https://www.pokepara.jp/kanagawa/m21/a10301/shop22388/" target="_blank" rel="noopener">ポケパラ店舗ページ</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
