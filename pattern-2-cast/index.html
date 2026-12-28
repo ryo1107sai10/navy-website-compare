@@ -83,6 +83,7 @@ nav a:hover{color:var(--aqua-d);border-bottom-color:var(--aqua)}
 .cover-lines li:last-child{border-bottom:1px solid rgba(189,230,245,.5)}
 .cover-lines .cl-label{display:block;font-family:var(--latin);font-style:italic;font-size:15px;letter-spacing:.14em;color:var(--aqua2);line-height:1.3}
 .cover-lines .cl-main{font-family:var(--serif);font-weight:700;font-size:clamp(19px,2.4vw,24px);letter-spacing:.05em;line-height:1.5}
+.cover-lines .cl-sub{display:block;font-size:12.5px;font-weight:700;letter-spacing:.06em;line-height:1.7;color:var(--aqua2);margin-top:3px}
 .cover h1{display:flex;flex-direction:row-reverse;gap:.38em;font-size:clamp(30px,4.6vw,54px);font-weight:800;letter-spacing:.2em;line-height:1.5;text-shadow:0 4px 28px rgba(0,0,0,.55)}
 .cover h1>span{writing-mode:vertical-rl;white-space:nowrap}
 .cover h1 .aqua{color:var(--aqua2)}
@@ -339,6 +340,10 @@ section{padding:104px 0 6px}
 .price-row .t{font-weight:700;color:var(--navy);font-size:13px;letter-spacing:.14em}
 .price-row .v{font-family:var(--latin);font-weight:600;font-size:clamp(56px,7vw,78px);color:var(--navy);line-height:1;white-space:nowrap}
 .price-row .v small{font-family:var(--serif);font-size:17px;color:var(--muted);font-weight:600;margin-left:6px}
+.coupon{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;background:var(--sky);border:1px dashed var(--line-d);padding:16px 18px;margin-top:22px}
+.coupon .ic{color:var(--aqua-d);display:grid;place-items:center;flex:none}
+.coupon .c-label{font-size:11.5px;font-weight:700;letter-spacing:.2em;color:var(--aqua-d);white-space:nowrap}
+.coupon .c-value{font-family:var(--serif);font-weight:700;font-size:16.5px;color:var(--navy);letter-spacing:.03em;line-height:1.7}
 .kv{width:100%;border-collapse:collapse;font-size:14.5px}
 .kv th,.kv td{text-align:left;padding:17px 2px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.85}
 .kv th{width:124px;color:var(--aqua-d);font-size:11.5px;letter-spacing:.2em;font-weight:700;padding-top:21px}
@@ -412,12 +417,12 @@ footer a:hover{color:var(--aqua2)}
       </div>
       <p class="masthead" aria-hidden="true">NAVY's BAR</p>
       <div class="masthead-rule"></div>
-      <p class="masthead-sub"><span>マリンルックのガールズバー</span><span>桜木町駅 徒歩1分</span><span>19:00〜LAST</span></p>
+      <p class="masthead-sub"><span>マリンルックのガールズバー</span><span>桜木町駅 徒歩1分</span><span>19:00〜LAST・無休</span></p>
       <div class="cover-mid">
         <ul class="cover-lines">
           <li><span class="cl-label">Cast Ranking</span><span class="cl-main">上位5名を誌面で紹介</span></li>
           <li><span class="cl-label">Marine Uniform</span><span class="cl-main">人気の制服は2パターン</span></li>
-          <li><span class="cl-label">System</span><span class="cl-main">60分 3,000円</span></li>
+          <li><span class="cl-label">System</span><span class="cl-main">60分 3,000円</span><span class="cl-sub"><span class="nb">初回クーポン</span> <span class="nb">21:00まで 2,000円（込）</span></span></li>
         </ul>
         <h1><span>推しに会いに、</span><span><span class="aqua">海のバー</span>へ出航。</span></h1>
       </div>
@@ -436,8 +441,8 @@ footer a:hover{color:var(--aqua2)}
 
   <div class="facts">
     <div class="wrap facts-in">
-      <div class="fact"><span class="lbl">Open</span><b>19:00〜LAST</b><small>営業時間</small></div>
-      <div class="fact"><span class="lbl">System</span><b>60分 3,000円</b><small>基本料金</small></div>
+      <div class="fact"><span class="lbl">Open</span><b>19:00〜LAST</b><small>営業時間・無休</small></div>
+      <div class="fact"><span class="lbl">System</span><b>60分 3,000円</b><small><span class="nb">初回クーポン</span> <span class="nb">21:00まで 2,000円（込）</span></small></div>
       <div class="fact"><span class="lbl">Cast</span><b>在籍40名</b><small>50名以上へ拡大予定</small></div>
       <div class="fact"><span class="lbl">Access</span><b>桜木町 徒歩1分</b><small>花咲町1-45 モナコアベニュー8F</small></div>
     </div>
@@ -552,7 +557,7 @@ footer a:hover{color:var(--aqua2)}
           <h3>今週の出勤をチェック</h3>
           <p>最新の出勤情報はポケパラに掲載されています</p>
         </div>
-        <span class="live"><i></i>19:00〜LAST 営業</span>
+        <span class="live"><i></i>19:00〜LAST・無休</span>
       </div>
       <div class="days" id="days" role="group" aria-label="曜日を選ぶ"></div>
       <div class="board-body">
@@ -627,8 +632,13 @@ footer a:hover{color:var(--aqua2)}
             <span class="t">基本料金</span>
             <span class="v">3,000<small>円 / 60分</small></span>
           </div>
+          <p class="coupon">
+            <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v2a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-2a2.5 2.5 0 0 0 0-5z"/><path d="M14.5 6.5v2M14.5 11v2M14.5 15.5v2"/></svg></span>
+            <span class="c-label">初回クーポン</span>
+            <span class="c-value"><span class="nb">21:00まで 2,000円（込）</span><span class="nb">／以降 3,000円（込）</span></span>
+          </p>
           <table class="kv">
-            <tr><th>営業時間</th><td>19:00〜LAST</td></tr>
+            <tr><th>営業時間</th><td>19:00〜LAST（無休）</td></tr>
             <tr><th>在籍キャスト</th><td>40名（50名以上へ採用拡大予定）</td></tr>
             <tr><th>運営</th><td>プリンスグループ</td></tr>
           </table>
@@ -691,7 +701,8 @@ footer a:hover{color:var(--aqua2)}
         <ul>
           <li>神奈川県横浜市中区花咲町1-45<br>モナコアベニュー8F</li>
           <li>桜木町駅 徒歩1分</li>
-          <li>19:00〜LAST｜60分 3,000円</li>
+          <li>19:00〜LAST（無休）｜60分 3,000円</li>
+          <li>初回クーポン 21:00まで 2,000円（込）</li>
           <li><a href="https://www.pokepara.jp/kanagawa/m21/a10301/shop22388/" target="_blank" rel="noopener">ポケパラ店舗ページ</a></li>
         </ul>
       </div>
