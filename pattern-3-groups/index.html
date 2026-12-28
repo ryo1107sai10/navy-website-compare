@@ -4,7 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NAVY's BAR｜桜木町エリア最大級のフロア — 団体様大歓迎</title>
-<meta name="description" content="桜木町駅徒歩1分。カウンター30席＋円卓カウンター、桜木町・野毛No.1級のフロア面積。団体様大歓迎、カラオケあり。19:00〜LAST・無休、60分3,000円、初回21:00まで2,000円（込）。">
+<meta name="description" content="NAVY's BAR 桜木町エリア最大級のフロア、団体様大歓迎。60分3,000円、初回21:00まで2,000円（込）、19:00〜LAST・無休">
+<meta property="og:title" content="NAVY's BAR｜桜木町エリア最大級のフロア">
+<meta property="og:description" content="NAVY's BAR 桜木町エリア最大級のフロア、団体様大歓迎。60分3,000円、初回21:00まで2,000円（込）、19:00〜LAST・無休">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b1e3a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Shippori+Mincho+B1:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -51,7 +55,8 @@ h2{font-family:var(--serif);font-weight:800;font-size:clamp(30px,4.6vw,48px);lin
 .chart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .chart-head .t{font-family:var(--latin);font-size:11px;letter-spacing:.44em;color:var(--ink-dark)}
 .chart-head .coord{font-family:var(--italic);font-style:italic;font-size:15px;color:var(--muted-dark)}
-.chart svg.plan{width:100%;height:auto}
+.chart svg.plan{width:100%;height:auto;overflow:visible}
+.chart svg.plan text{line-height:1}
 .zone{cursor:pointer}
 .zone .fill{fill:rgba(11,39,66,.05);stroke:rgba(18,40,62,.55);stroke-width:1.2;transition:fill .3s,stroke .3s}
 .zone .seat{fill:#8fa3b5;transition:fill .3s}
@@ -153,6 +158,14 @@ h2{font-family:var(--serif);font-weight:800;font-size:clamp(30px,4.6vw,48px);lin
 footer{padding:76px 0 calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center;overflow:hidden}
 footer .word{font-family:var(--latin);font-size:clamp(34px,8vw,78px);font-weight:700;letter-spacing:.3em;line-height:1.15;color:transparent;-webkit-text-stroke:1px rgba(227,201,143,.55);padding-left:.3em}
 footer p{color:var(--muted);font-size:12.5px;margin-top:24px;letter-spacing:.1em;line-height:2.1}
+#snowCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+.snow-toggle{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:61;width:40px;height:40px;border-radius:50%;border:1px solid rgba(227,201,143,.45);background:rgba(3,13,25,.55);color:var(--gold2);display:grid;place-items:center;cursor:pointer;opacity:.82;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:opacity .2s,background .2s,color .2s}
+.snow-toggle:hover,.snow-toggle:focus-visible{opacity:1;background:rgba(11,39,66,.72)}
+.snow-toggle:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.snow-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.snow-toggle .off-line{display:none}
+.snow-toggle.is-off{opacity:.55;color:var(--muted)}
+.snow-toggle.is-off .off-line{display:block}
 @media(max-width:900px){
 section{padding:80px 0}.wrap{padding:0 20px}
 .hero-top,.hero-body,.hero-facts,.band-copy{padding-left:20px;padding-right:20px}
@@ -188,7 +201,8 @@ h1 .thin{font-size:.44em;text-shadow:0 2px 18px rgba(0,0,0,.95),0 0 34px rgba(3,
 .gal-pair figure:nth-child(2){margin-top:0}
 .access{margin-top:80px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:900px){.snow-toggle{right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}#snowCanvas,.snow-toggle{display:none!important}}
 </style>
 </head>
 <body>
@@ -215,8 +229,8 @@ h1 .thin{font-size:.44em;text-shadow:0 2px 18px rgba(0,0,0,.95),0 0 34px rgba(3,
 <div class="deck-grid">
 <div class="chart" role="img" aria-label="店内フロアのイメージ図。ロングカウンター、円卓カウンター、カラオケの位置関係">
 <div class="chart-head"><span class="t">FLOOR CHART</span><span class="coord">Sakuragicho, Yokohama</span></div>
-<svg class="plan" viewBox="0 0 560 392" aria-hidden="true">
-<g class="compass" transform="translate(486 118)"><circle r="34"/><circle r="26" stroke-dasharray="2 4"/><polygon class="rose" points="0,-32 5,0 0,32 -5,0"/><polygon class="rose" points="-32,0 0,-5 32,0 0,5" opacity=".55"/><text y="-40" text-anchor="middle" fill="#5a6a78" stroke="none" font-size="10">N</text></g>
+<svg class="plan" viewBox="-16 -16 592 424" overflow="visible" aria-hidden="true">
+<g class="compass" transform="translate(482 122)"><rect x="-52" y="-62" width="104" height="124" fill="transparent" stroke="none" pointer-events="none"/><circle r="34"/><circle r="26" stroke-dasharray="2 4"/><polygon class="rose" points="0,-32 5,0 0,32 -5,0"/><polygon class="rose" points="-32,0 0,-5 32,0 0,5" opacity=".55"/><g transform="translate(-3.6 0)"><text x="0" y="-42" text-anchor="start" fill="#5a6a78" stroke="none" font-size="10">N</text></g></g>
 <g class="zone" data-zone="counter"><rect class="fill" x="34" y="30" width="64" height="312" rx="12"/><line class="dim" x1="66" y1="30" x2="66" y2="342"/><g id="seats-counter"></g><text x="66" y="372" text-anchor="middle">ロングカウンター</text></g>
 <g class="zone" data-zone="round"><ellipse class="fill" cx="320" cy="222" rx="142" ry="100"/><ellipse cx="320" cy="222" rx="80" ry="51" fill="rgba(233,228,216,.65)" stroke="rgba(185,143,69,.65)" stroke-dasharray="4 5"/><g id="seats-round"></g><text x="320" y="217" text-anchor="middle">円卓</text><text x="320" y="239" text-anchor="middle">カウンター</text></g>
 <g class="zone" data-zone="karaoke"><rect class="fill" x="196" y="24" width="212" height="50" rx="12"/><text x="302" y="55" text-anchor="middle">カラオケ</text></g>
@@ -302,6 +316,7 @@ h1 .thin{font-size:.44em;text-shadow:0 2px 18px rgba(0,0,0,.95),0 0 34px rgba(3,
 <tr><th>店名</th><td>NAVY's BAR（ネイビーズバー）</td></tr>
 <tr><th>住所</th><td>神奈川県横浜市中区花咲町1-45<br>モナコアベニュー 8F</td></tr>
 <tr><th>アクセス</th><td>桜木町駅 徒歩1分</td></tr>
+<tr><th>電話</th><td><a href="tel:070-6559-9501">070-6559-9501</a></td></tr>
 <tr><th>営業時間</th><td>19:00 〜 LAST</td></tr>
 <tr><th>定休日</th><td>無休</td></tr>
 <tr><th>席数</th><td>カウンター30席＋<span class="nb">円卓カウンター</span></td></tr>
@@ -318,6 +333,10 @@ h1 .thin{font-size:.44em;text-shadow:0 2px 18px rgba(0,0,0,.95),0 0 34px rgba(3,
 <footer><div class="wrap"><div class="word">NAVY's BAR</div>
 <p>神奈川県横浜市中区花咲町1-45 モナコアベニュー8F<br>桜木町駅徒歩1分 ｜ 19:00〜LAST・無休</p></div></footer>
 
+<canvas id="snowCanvas" aria-hidden="true"></canvas>
+<button class="snow-toggle" id="snowToggle" type="button" aria-pressed="true" aria-label="雪の演出をオフにする" title="雪の演出をオフにする">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M12 3l-2.2 2.4M12 3l2.2 2.4M12 21l-2.2-2.4M12 21l2.2-2.4"/><path class="off-line" d="M5 19L19 5"/></svg>
+</button>
 <script>
 (function(){
 "use strict";
@@ -356,6 +375,64 @@ people.addEventListener("input",calc);
 tN.addEventListener("click",function(){unit=3000;tN.classList.add("active");tF.classList.remove("active");calc();});
 tF.addEventListener("click",function(){unit=2000;tF.classList.add("active");tN.classList.remove("active");calc();});
 calc();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var canvas=document.getElementById("snowCanvas"),toggle=document.getElementById("snowToggle");
+if(!canvas||!toggle)return;
+var reduceQuery=window.matchMedia("(prefers-reduced-motion: reduce)"),ctx=canvas.getContext("2d"),flakes=[],width=0,height=0,raf=null,last=0,snowOn=true;
+function rand(min,max){return min+Math.random()*(max-min);}
+function makeFlake(anywhere){return{x:rand(0,width),y:anywhere?rand(0,height):rand(-24,-6),size:rand(2,5),alpha:rand(.25,.5),speed:rand(14,30),sway:rand(8,18),phase:rand(0,Math.PI*2),freq:rand(.0003,.0007)};}
+function resize(){
+var dpr=Math.min(window.devicePixelRatio||1,2);
+width=window.innerWidth;height=window.innerHeight;
+canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+ctx.setTransform(dpr,0,0,dpr,0,0);
+if(!flakes.length){for(var i=0;i<24;i++)flakes.push(makeFlake(true));}
+}
+function draw(now){
+if(!snowOn||reduceQuery.matches||document.hidden){raf=null;return;}
+if(!last)last=now;
+var dt=Math.min((now-last)/1000,.05);last=now;
+ctx.clearRect(0,0,width,height);
+for(var i=0;i<flakes.length;i++){
+var f=flakes[i];f.y+=f.speed*dt;
+if(f.y>height+6){flakes[i]=f=makeFlake(false);}
+var x=f.x+Math.sin(now*f.freq+f.phase)*f.sway;
+ctx.beginPath();
+ctx.arc(x,f.y,f.size/2,0,Math.PI*2);
+ctx.fillStyle="rgba(226,240,250,"+f.alpha+")";
+ctx.shadowColor="rgba(180,215,240,.35)";
+ctx.shadowBlur=f.size*1.4;
+ctx.fill();
+}
+ctx.shadowBlur=0;
+raf=window.requestAnimationFrame(draw);
+}
+function start(){
+if(raf||!snowOn||reduceQuery.matches||document.hidden)return;
+last=0;raf=window.requestAnimationFrame(draw);
+}
+function stop(){
+if(raf)window.cancelAnimationFrame(raf);
+raf=null;last=0;ctx.clearRect(0,0,width,height);
+}
+function apply(){
+var active=snowOn&&!reduceQuery.matches;
+canvas.style.display=active?"block":"none";
+toggle.classList.toggle("is-off",!snowOn);
+toggle.setAttribute("aria-pressed",snowOn?"true":"false");
+var label=snowOn?"雪の演出をオフにする":"雪の演出をオンにする";
+toggle.setAttribute("aria-label",label);toggle.setAttribute("title",label);
+if(active)start();else stop();
+}
+toggle.addEventListener("click",function(){snowOn=!snowOn;apply();});
+window.addEventListener("resize",resize);
+document.addEventListener("visibilitychange",function(){if(document.hidden)stop();else apply();});
+if(reduceQuery.addEventListener)reduceQuery.addEventListener("change",apply);
+resize();apply();
 })();
 </script>
 </body>
