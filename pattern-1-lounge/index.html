@@ -534,7 +534,8 @@ footer a{color:var(--gold-l);text-decoration:none;padding:6px 0;border-bottom:1p
 </script>
 <script>
 (function(){
-  // Winter snow: small, sparse, faint, slow — readability first.
+  // Winter snow: clearly visible crystals (4-9px), still slow and
+  // translucent so text stays readable underneath.
   var mq = window.matchMedia("(prefers-reduced-motion: reduce)");
   var canvas = document.getElementById("snow");
   var toggle = document.getElementById("snow-toggle");
@@ -543,14 +544,19 @@ footer a{color:var(--gold-l);text-decoration:none;padding:6px 0;border-bottom:1p
   var ctx = canvas.getContext("2d");
   var W = 0, H = 0, flakes = [], raf = null, last = 0, on = true;
 
-  function count(){ return Math.max(20, Math.min(30, Math.round(W / 55))); }
+  var COLORS = ["#ffffff", "#f2f7ff", "#e3efff", "#d3e7ff"];
+  function count(){ return Math.max(30, Math.min(40, Math.round(W / 40))); }
   function makeFlake(anywhere){
-    var d = 2 + Math.random() * 3;              // 2-5px across
+    var d = 4 + Math.random() * 5;              // 4-9px across
+    var crystal = d >= 6;                       // bigger flakes read as crystals
     return {
       x: Math.random() * W,
-      y: anywhere ? Math.random() * H : -6,
+      y: anywhere ? Math.random() * H : -10,
       r: d / 2,
-      a: 0.25 + Math.random() * 0.25,           // opacity 0.25-0.5
+      crystal: crystal,
+      color: COLORS[Math.floor(Math.random() * COLORS.length)],
+      a: crystal ? 0.55 + Math.random() * 0.25  // opacity 0.55-0.8
+                 : 0.5 + Math.random() * 0.2,   // soft dots a touch fainter
       vy: 12 + Math.random() * 20,              // slow fall, px/s
       sway: 6 + Math.random() * 14,             // sideways drift, px
       phase: Math.random() * Math.PI * 2,
@@ -574,20 +580,35 @@ footer a{color:var(--gold-l);text-decoration:none;padding:6px 0;border-bottom:1p
     ctx.save();
     ctx.translate(x, f.y);
     ctx.globalAlpha = f.a;
-    if (f.r >= 1.8) {
-      // Larger flakes get a tiny six-arm crystal; smaller ones stay soft dots.
+    if (f.crystal) {
+      // Six-arm crystal with small branch ticks so the hexagon reads clearly.
       ctx.rotate(f.rot);
-      ctx.strokeStyle = "#f2f6ff";
-      ctx.lineWidth = 0.7;
+      ctx.strokeStyle = f.color;
+      ctx.lineWidth = Math.max(0.8, f.r * 0.22);
+      ctx.lineCap = "round";
       ctx.beginPath();
-      for (var i = 0; i < 3; i++) {
+      for (var i = 0; i < 6; i++) {
         var ang = i * Math.PI / 3;
-        var dx = Math.cos(ang) * f.r, dy = Math.sin(ang) * f.r;
-        ctx.moveTo(-dx, -dy); ctx.lineTo(dx, dy);
+        var dx = Math.cos(ang), dy = Math.sin(ang);
+        ctx.moveTo(0, 0);
+        ctx.lineTo(dx * f.r, dy * f.r);
+        // branch ticks near the tip, angled back toward the center
+        var bx = dx * f.r * 0.58, by = dy * f.r * 0.58;
+        var bl = f.r * 0.42;
+        for (var s = -1; s <= 1; s += 2) {
+          var ba = ang + s * Math.PI * 0.78;
+          ctx.moveTo(bx, by);
+          ctx.lineTo(bx + Math.cos(ba) * bl, by + Math.sin(ba) * bl);
+        }
       }
       ctx.stroke();
     } else {
-      ctx.fillStyle = "#f2f6ff";
+      // Smaller flakes stay soft dots with a faded edge.
+      var g = ctx.createRadialGradient(0, 0, 0, 0, 0, f.r);
+      g.addColorStop(0, f.color);
+      g.addColorStop(0.65, f.color);
+      g.addColorStop(1, "rgba(220,236,255,0)");
+      ctx.fillStyle = g;
       ctx.beginPath();
       ctx.arc(0, 0, f.r, 0, Math.PI * 2);
       ctx.fill();
