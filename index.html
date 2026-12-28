@@ -85,6 +85,27 @@ section{padding:110px 0}
 .idx p{font-size:13.5px;color:var(--mut);margin-top:4px}
 .idx .go{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.24em;color:var(--gold2);white-space:nowrap}
 .idx .go svg{width:22px;height:22px}
+.compare-sec{padding:20px 0 90px}
+.cmp{display:grid;grid-template-columns:128px repeat(5,minmax(0,1fr));grid-template-rows:auto repeat(5,auto);border-top:1px solid var(--gold-dim)}
+.cmp-col{display:grid;grid-template-rows:subgrid;grid-row:1/7}
+.cmp-head,.cmp-cell,.cmp-lab{padding:18px 16px;border-bottom:1px solid rgba(194,160,94,.18)}
+.cmp-head{border-bottom:1px solid var(--gold);border-left:1px solid rgba(194,160,94,.14)}
+.cmp-head a{display:block}
+.cmp-head .num{font-family:"Cinzel",serif;font-size:13px;letter-spacing:.3em;color:var(--gold)}
+.cmp-head .name{display:block;font-family:"Noto Serif JP",serif;font-size:17px;font-weight:700;line-height:1.6;color:#fdfaf2;margin-top:6px}
+.cmp-head .pen{display:block;font-size:15px;color:var(--mut);margin-top:2px}
+.cmp-head a:hover .name{color:var(--gold2)}
+.cmp-lab{padding-left:0;font-size:11.5px;font-weight:700;letter-spacing:.24em;color:var(--gold2);line-height:1.8}
+.cmp-cell{border-left:1px solid rgba(194,160,94,.14);font-size:13.5px;line-height:1.85;color:#c7d2e4}
+.cmp-cell.lead{color:var(--cream);font-weight:700}
+.cmp-summary{margin-top:56px;border-top:1px solid var(--gold);padding-top:36px}
+.cmp-summary h3{font-family:"Noto Serif JP",serif;font-size:clamp(21px,3vw,26px);font-weight:700;color:#fdfaf2}
+.cmp-summary .sum-lead{margin-top:10px;font-size:14px;color:var(--mut)}
+.cmp-summary ul{list-style:none;margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:22px 56px}
+.cmp-summary li{font-size:14px;color:#c7d2e4}
+.cmp-summary li a{font-family:"Noto Serif JP",serif;font-weight:700;color:#fdfaf2;border-bottom:1px solid var(--gold-dim);padding-bottom:2px}
+.cmp-summary li a span{font-family:"Cinzel",serif;font-weight:500;font-size:12px;letter-spacing:.24em;color:var(--gold);margin-right:10px}
+.cmp-summary li a:hover{color:var(--gold2)}
 .gallery{padding-top:30px}
 .plate{display:grid;grid-template-columns:repeat(12,1fr);gap:0 36px;align-items:center;margin-bottom:150px}
 .plate:last-child{margin-bottom:30px}
@@ -172,6 +193,15 @@ footer a{color:var(--mut);border-bottom:1px solid rgba(194,160,94,.3)}
   .idx a{grid-template-columns:64px 1fr;gap:8px 20px;padding:24px 2px}
   .idx h3 .it{display:block;margin:2px 0 0}
   .idx .go{grid-column:2}
+  .compare-sec{padding:10px 0 70px}
+  .cmp{grid-template-columns:1fr;grid-template-rows:none;border-top:none}
+  .cmp-col{grid-row:auto;display:block;border-top:1px solid var(--gold-dim);padding:28px 0 10px}
+  .cmp-labels{display:none}
+  .cmp-head{border:none;padding:0 0 8px}
+  .cmp-head .name{font-size:20px}
+  .cmp-cell{border:none;padding:9px 0;display:grid;grid-template-columns:100px 1fr;gap:16px}
+  .cmp-cell::before{content:attr(data-label);font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--gold2);line-height:1.9;padding-top:2px}
+  .cmp-summary ul{grid-template-columns:1fr;gap:18px}
   .plate{display:block;margin-bottom:96px}
   .plate .txt{margin-top:30px}
   .pl-2 .ph{aspect-ratio:4/5}
@@ -239,6 +269,77 @@ footer a{color:var(--mut);border-bottom:1px solid rgba(194,160,94,.3)}
       <a href="pattern-4-after-work/"><span class="n">04</span><span><h3>仕事帰り・気軽に1人で<span class="it">After Work</span></h3><p>駅徒歩1分・60分3,000円の軽さで、平日のふらっと来店を増やす担当。</p></span><span class="go">開く<svg class="ic" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a>
       <a href="pattern-5-recruit/"><span class="n">05</span><span><h3>採用・働く<span class="it">Join Us</span></h3><p>体入5,000円以上と通いやすさで応募を受け止める、採用担当。</p></span><span class="go">開く<svg class="ic" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a>
     </nav>
+  </div>
+</section>
+
+<section class="compare-sec" id="compare">
+  <div class="wrap">
+    <div class="sec-head head-col">
+      <p class="en-sub">COMPARISON — FIVE PATTERNS</p>
+      <h2>5パターンを比べる。</h2>
+      <p class="lead">事実と基本料金は共通、違うのは対象と見せ方だけ。</p>
+    </div>
+    <div class="cmp" role="table" aria-label="5パターン比較表">
+      <div class="cmp-col cmp-labels" aria-hidden="true">
+        <div class="cmp-head"></div>
+        <div class="cmp-lab">対象</div>
+        <div class="cmp-lab">主役・見せ方</div>
+        <div class="cmp-lab">料金の見せ方</div>
+        <div class="cmp-lab">強み</div>
+        <div class="cmp-lab">向いている場面</div>
+      </div>
+      <div class="cmp-col">
+        <div class="cmp-head"><a href="pattern-1-lounge/"><span class="num">01</span><span class="name">ラウンジ・初回案内</span><span class="pen it">The Lounge</span></a></div>
+        <div class="cmp-cell lead" data-label="対象">初めての来店を検討している方</div>
+        <div class="cmp-cell" data-label="主役・見せ方">ネイビー×ゴールドの格。高級ラウンジのような内装をそのままに</div>
+        <div class="cmp-cell" data-label="料金の見せ方">初回2,000円（込）・21:00までという入り口を最初に示す</div>
+        <div class="cmp-cell" data-label="強み">ランキング3位・口コミ★5の信頼感。料金の明朗さで「敷居が高そう」という不安をほどく</div>
+        <div class="cmp-cell" data-label="向いている場面">新規のお客様の「最初の一歩」</div>
+      </div>
+      <div class="cmp-col">
+        <div class="cmp-head"><a href="pattern-2-cast/"><span class="num">02</span><span class="name">マリン・キャストファン</span><span class="pen it">Marine Cast</span></a></div>
+        <div class="cmp-cell lead" data-label="対象">キャスト目当てで通いたい方</div>
+        <div class="cmp-cell" data-label="主役・見せ方">マリンルックの世界観。キャスト一人ひとりへの「推し」につながる入口</div>
+        <div class="cmp-cell" data-label="料金の見せ方">料金は前面に出さない</div>
+        <div class="cmp-cell" data-label="強み">白とネイビーの爽やかさで、キャストへの愛着と通う理由を育てる</div>
+        <div class="cmp-cell" data-label="向いている場面">リピーターづくり</div>
+      </div>
+      <div class="cmp-col">
+        <div class="cmp-head"><a href="pattern-3-groups/"><span class="num">03</span><span class="name">広い店内・団体・カラオケ</span><span class="pen it">Party Floor</span></a></div>
+        <div class="cmp-cell lead" data-label="対象">飲み会の二次会・団体利用の方</div>
+        <div class="cmp-cell" data-label="主役・見せ方">カウンター30席・桜木町エリア最大級の規模。カラオケで盛り上がる夜のイメージ</div>
+        <div class="cmp-cell" data-label="料金の見せ方">料金は前面に出さない</div>
+        <div class="cmp-cell" data-label="強み">幹事さんが「ここなら入れる」と判断できる材料を揃える</div>
+        <div class="cmp-cell" data-label="向いている場面">二次会・団体予約の受け皿</div>
+      </div>
+      <div class="cmp-col">
+        <div class="cmp-head"><a href="pattern-4-after-work/"><span class="num">04</span><span class="name">仕事帰り・気軽に1人で</span><span class="pen it">After Work</span></a></div>
+        <div class="cmp-cell lead" data-label="対象">仕事帰りに気軽に寄りたい方</div>
+        <div class="cmp-cell" data-label="主役・見せ方">桜木町駅徒歩1分、19:00オープン。条件の「軽さ」をそのままデザインの軽さに</div>
+        <div class="cmp-cell" data-label="料金の見せ方">60分3,000円の軽さで示す</div>
+        <div class="cmp-cell" data-label="強み">1人でも入りやすい空気。無休・LASTまでなので、遅い時間も安心</div>
+        <div class="cmp-cell" data-label="向いている場面">平日のふらっと来店を増やす</div>
+      </div>
+      <div class="cmp-col">
+        <div class="cmp-head"><a href="pattern-5-recruit/"><span class="num">05</span><span class="name">採用・働く</span><span class="pen it">Join Us</span></a></div>
+        <div class="cmp-cell lead" data-label="対象">働く場所を探している方</div>
+        <div class="cmp-cell" data-label="主役・見せ方">来店案内ではなく「働く側」への案内。桜木町駅徒歩1分の通いやすさ</div>
+        <div class="cmp-cell" data-label="料金の見せ方">客料金ではなく体入5,000円以上</div>
+        <div class="cmp-cell" data-label="強み">体入5,000円以上という条件を最初に示し、応募のハードルを下げる</div>
+        <div class="cmp-cell" data-label="向いている場面">採用の入口。お客様向けサイトと並べて使える</div>
+      </div>
+    </div>
+    <div class="cmp-summary">
+      <h3>選び方のまとめ</h3>
+      <p class="sum-lead">「誰に、どんな気持ちで来てもらうか」で選んでください。</p>
+      <ul>
+        <li><a href="pattern-1-lounge/"><span>01</span>ラウンジ・初回案内</a>　新規のお客様の「最初の一歩」担当。</li>
+        <li><a href="pattern-2-cast/"><span>02</span>マリン・キャストファン</a>　リピーターづくり担当。</li>
+        <li><a href="pattern-3-groups/"><span>03</span>広い店内・団体・カラオケ</a>　二次会・団体予約の受け皿担当。</li>
+        <li><a href="pattern-4-after-work/"><span>04</span>仕事帰り・気軽に1人で</a>　平日のふらっと来店を増やす担当。</li>
+        <li><a href="pattern-5-recruit/"><span>05</span>採用・働く</a>　採用担当。お客様向けサイトと並べて、採用の入口として使えます。</li>
+      </ul>
+    </div>
   </div>
 </section>
 
