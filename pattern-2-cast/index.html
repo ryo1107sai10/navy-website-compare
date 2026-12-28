@@ -403,7 +403,7 @@ footer a:hover{color:var(--aqua2)}
 @media(min-width:900px){.bottombar{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.plate img,.uni-fig img{transition:none}}
 
-/* ---------- winter snow (subtle, readability first) ---------- */
+/* ---------- winter snow (visible crystals, readability kept) ---------- */
 #snow{position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none}
 .snow-toggle{position:fixed;right:14px;bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:71;width:34px;height:34px;border-radius:50%;border:1px solid rgba(189,230,245,.5);background:rgba(4,18,46,.55);color:#eaf6fd;display:grid;place-items:center;cursor:pointer;opacity:.55;transition:opacity .2s;padding:0}
 .snow-toggle:hover,.snow-toggle:focus-visible{opacity:1}
@@ -931,7 +931,8 @@ renderOshi();
 </script>
 
 <script>
-/* Winter snow: few, small, slow, faint — text readability comes first.
+/* Winter snow: clearly visible crystals, slow drift, pale blue-white and
+   semi-transparent so text stays readable underneath.
    Skipped entirely for prefers-reduced-motion; toggle in the corner. */
 (function(){
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -942,10 +943,14 @@ renderOshi();
   var W = 0, H = 0, flakes = [], raf = null, last = 0, running = false;
 
   function makeFlake(anywhere){
-    var r = 1 + Math.random() * 1.5;               /* diameter 2–5px */
+    /* diameter 4–9px; about a third are the large 8–9px crystals */
+    var roll = Math.random();
+    var r = roll < 0.34 ? 4 + Math.random() * 0.5   /* diameter 8–9px */
+          : roll < 0.72 ? 3 + Math.random() * 1     /* diameter 6–8px */
+          : 2 + Math.random() * 1;                  /* diameter 4–6px */
     return {
       x: Math.random() * W,
-      y: anywhere ? Math.random() * H : -6,
+      y: anywhere ? Math.random() * H : -10,
       r: r,
       speed: 11 + Math.random() * 17,              /* slow drift, px/s */
       swayAmp: 8 + Math.random() * 16,
@@ -953,10 +958,12 @@ renderOshi();
       swaySpeed: 0.25 + Math.random() * 0.4,       /* rad/s */
       rot: Math.random() * Math.PI,
       rotSpeed: (Math.random() - 0.5) * 0.5,
-      alpha: 0.25 + Math.random() * 0.25,          /* 0.25–0.5 */
-      /* ice-blue reads faintly on white and pale on navy;
-         near-white flakes only show over dark areas — depth without glare */
-      tint: Math.random() < 0.62 ? "127,184,217" : "234,246,253"
+      /* 0.5–0.8; thin crystal lines carry the higher end,
+         filled small flakes stay at the lower end for readability */
+      alpha: r >= 3 ? 0.62 + Math.random() * 0.18 : 0.5 + Math.random() * 0.16,
+      /* pale ice-blue reads on white and pale on navy;
+         near-white flakes show over dark areas — depth without glare */
+      tint: Math.random() < 0.72 ? "105,175,220" : "234,246,253"
     };
   }
 
@@ -966,7 +973,7 @@ renderOshi();
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var count = W < 640 ? 20 : 26;                 /* always 20–30 flakes */
+    var count = W < 640 ? 32 : 38;                 /* always 30–40 flakes */
     while(flakes.length < count) flakes.push(makeFlake(true));
     flakes.length = count;
   }
@@ -975,21 +982,34 @@ renderOshi();
     var x = f.x + Math.sin(f.swayPhase + t * f.swaySpeed) * f.swayAmp;
     ctx.strokeStyle = "rgba(" + f.tint + "," + f.alpha + ")";
     ctx.fillStyle = "rgba(" + f.tint + "," + f.alpha + ")";
-    if(f.r < 1.7){
+    if(f.r < 3){
       ctx.beginPath();
       ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
       ctx.fill();
     } else {
-      /* tiny six-arm crystal */
-      ctx.lineWidth = 0.8;
+      /* six-arm hexagonal crystal: main arms with small branchlets,
+         drawn as thin lines so text underneath stays readable */
+      ctx.lineWidth = f.r >= 4 ? 1.25 : 1.05;
+      ctx.lineCap = "round";
       ctx.beginPath();
-      for(var i = 0; i < 3; i++){
+      for(var i = 0; i < 6; i++){
         var a = f.rot + i * Math.PI / 3;
-        var dx = Math.cos(a) * f.r, dy = Math.sin(a) * f.r;
-        ctx.moveTo(x - dx, f.y - dy);
-        ctx.lineTo(x + dx, f.y + dy);
+        var ca = Math.cos(a), sa = Math.sin(a);
+        ctx.moveTo(x, f.y);
+        ctx.lineTo(x + ca * f.r, f.y + sa * f.r);
+        /* branchlets partway along each arm, angled back toward the tip */
+        var bx = x + ca * f.r * 0.55, by = f.y + sa * f.r * 0.55;
+        var bl = f.r * 0.38;
+        var a1 = a - 0.72, a2 = a + 0.72;
+        ctx.moveTo(bx, by);
+        ctx.lineTo(bx + Math.cos(a1) * bl, by + Math.sin(a1) * bl);
+        ctx.moveTo(bx, by);
+        ctx.lineTo(bx + Math.cos(a2) * bl, by + Math.sin(a2) * bl);
       }
       ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x, f.y, 0.9, 0, Math.PI * 2);
+      ctx.fill();
     }
   }
 
@@ -1003,7 +1023,7 @@ renderOshi();
       var f = flakes[i];
       f.y += f.speed * dt;
       f.rot += f.rotSpeed * dt;
-      if(f.y > H + 6){ flakes[i] = makeFlake(false); continue; }
+      if(f.y > H + 10){ flakes[i] = makeFlake(false); continue; }
       drawFlake(f, t);
     }
     raf = requestAnimationFrame(frame);
