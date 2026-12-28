@@ -6,6 +6,11 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
 <title>NAVY's BAR 採用・働く｜桜木町</title>
+<meta name="description" content="NAVY's BAR 桜木町駅徒歩1分のガールズバー、採用・働く。体入時給は体入ドットコム表記5,000円以上／ポケパラ体入表記4,000円〜、応募時に確認">
+<meta property="og:title" content="NAVY's BAR 採用・働く｜桜木町">
+<meta property="og:description" content="NAVY's BAR 桜木町駅徒歩1分のガールズバー、採用・働く。体入時給は体入ドットコム表記5,000円以上／ポケパラ体入表記4,000円〜、応募時に確認">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b1e3a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Shippori+Mincho+B1:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
@@ -319,6 +324,24 @@ footer .f-grid{display:flex;justify-content:space-between;gap:28px;flex-wrap:wra
 footer .f-name{font-family:var(--latin);letter-spacing:.26em;color:var(--mut);font-weight:700}
 footer .f-note{max-width:52em}
 .sticky{display:none}
+#snow{position:fixed;inset:0;z-index:90;pointer-events:none}
+.snow-toggle{position:fixed;right:16px;z-index:95;width:36px;height:36px;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;padding:0;
+  background:rgba(4,16,31,.55);border:1px solid var(--hair);
+  backdrop-filter:blur(6px);opacity:.75;transition:opacity .25s,border-color .25s;
+  bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.snow-toggle:hover{opacity:1;border-color:var(--gold-dim)}
+.snow-toggle svg{width:17px;height:17px;stroke:var(--gold2);fill:none;stroke-width:1.6;
+  stroke-linecap:round;transition:opacity .25s}
+.snow-toggle[aria-pressed="false"]{opacity:.5}
+.snow-toggle[aria-pressed="false"] svg{opacity:.35}
+@media(max-width:640px){
+  .snow-toggle{right:12px;
+    bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media(prefers-reduced-motion:reduce){
+  #snow,.snow-toggle{display:none}
+}
 @media(max-width:1100px){
   h2{font-size:clamp(30px,4vw,44px)}
 }
@@ -411,7 +434,7 @@ footer .f-note{max-width:52em}
         </h1>
         <p class="lead"><span class="ph">マリンルックの制服で、</span><span class="ph">お客様の隣には座らない</span><span class="ph"><b>完全カウンター越しの接客</b>です。</span><span class="ph">未経験者歓迎。</span><span class="ph">体入は手ぶらで大丈夫です。</span></p>
         <div class="hero-actions">
-          <a class="tel-link" href="tel:07065599501">
+          <a class="tel-link" href="tel:070-6559-9501">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
             <span><span class="t-lab">採用・応募</span><span class="t-num">070-6559-9501</span></span>
           </a>
@@ -530,7 +553,7 @@ footer .f-note{max-width:52em}
     <p class="sec-lead"><span class="ph">LINE・WEB応募は24時間受付。</span><span class="ph">電話でも応募できます。</span></p>
   </div>
   <div class="flow">
-    <div class="step"><div class="num">01</div><h3>まずは連絡</h3><p><span class="ph">電話（070-6559-9501／</span><span class="ph">店舗 045-308-9501）、</span><span class="ph">またはLINE・WEB応募（24時間）から</span><span class="ph">連絡してください。</span></p></div>
+    <div class="step"><div class="num">01</div><h3>まずは連絡</h3><p><span class="ph">電話（<a href="tel:070-6559-9501">070-6559-9501</a>／</span><span class="ph">店舗 045-308-9501）、</span><span class="ph">またはLINE・WEB応募（24時間）から</span><span class="ph">連絡してください。</span></p></div>
     <div class="step"><div class="num">02</div><h3>条件を確認</h3><p><span class="ph">体入時給は掲載元で表記が違うため、</span><span class="ph">適用される時給や</span><span class="ph">バックの内訳を</span><span class="ph">このときに確認してください。</span></p></div>
     <div class="step"><div class="num">03</div><h3>手ぶらで体入</h3><p>未経験者歓迎。体入は手ぶらでOKです。お店の雰囲気を実際に見てから決められます。</p></div>
   </div>
@@ -556,7 +579,7 @@ footer .f-note{max-width:52em}
       <p class="addr"><b>NAVY&rsquo;S BAR</b><br><span class="ph">神奈川県横浜市中区花咲町1-45</span> <span class="ph">モナコアベニュー8F</span><br><span class="station">桜木町駅 徒歩1分</span></p>
     </div>
     <div class="phones">
-      <a class="phone" href="tel:07065599501"><span><small>採用・応募</small><span class="label">電話する</span></span><span class="num">070-6559-9501<span class="arr">&rarr;</span></span></a>
+      <a class="phone" href="tel:070-6559-9501"><span><small>採用・応募</small><span class="label">電話する</span></span><span class="num">070-6559-9501<span class="arr">&rarr;</span></span></a>
       <a class="phone" href="tel:0453089501"><span><small>店舗</small><span class="label">電話する</span></span><span class="num">045-308-9501<span class="arr">&rarr;</span></span></a>
       <div class="phone"><span><small>LINE・WEB応募</small><span class="label">24時間受付</span></span><span class="num">24h</span></div>
     </div>
@@ -568,9 +591,13 @@ footer .f-note{max-width:52em}
   <p class="f-note"><span class="ph">採用条件は掲載情報に基づきます。</span><span class="ph">体入時給は体入ドットコム表記</span><span class="ph">5,000円以上／</span><span class="ph">ポケパラ体入表記4,000円〜と</span><span class="ph">異なるため、</span><span class="ph">応募時にご確認ください。</span></p>
 </div></footer>
 <div class="sticky">
-  <a href="tel:07065599501"><span>電話で応募<small>070-6559-9501</small></span></a>
+  <a href="tel:070-6559-9501"><span>電話で応募<small>070-6559-9501</small></span></a>
   <a href="#apply"><span>LINE・WEB応募<small>24時間受付</small></span></a>
 </div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<button class="snow-toggle" id="snowToggle" type="button" aria-pressed="true" aria-label="雪の演出をオフにする" title="雪の演出">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2L3.8 16.8"/></svg>
+</button>
 <script>
 document.querySelectorAll('.uni').forEach(function(btn){
   btn.addEventListener('click',function(){
@@ -583,6 +610,88 @@ document.querySelectorAll('.uni').forEach(function(btn){
     document.getElementById('uniResult').textContent=btn.getAttribute('data-msg');
   });
 });
+(function(){
+  var canvas=document.getElementById('snow');
+  var toggle=document.getElementById('snowToggle');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    canvas.style.display='none';
+    toggle.style.display='none';
+    return;
+  }
+  var ctx=canvas.getContext('2d');
+  var W=0,H=0,flakes=[],running=true,raf=null,last=0;
+  function make(anywhere){
+    return {
+      x:Math.random()*W,
+      y:anywhere?Math.random()*H:-6,
+      r:1+Math.random()*1.5,
+      o:0.25+Math.random()*0.25,
+      vy:11+Math.random()*17,
+      sway:6+Math.random()*14,
+      phase:Math.random()*Math.PI*2,
+      swaySpeed:0.25+Math.random()*0.35,
+      crystal:Math.random()<0.35
+    };
+  }
+  function resize(){
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    W=window.innerWidth;H=window.innerHeight;
+    canvas.width=W*dpr;canvas.height=H*dpr;
+    canvas.style.width=W+'px';canvas.style.height=H+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    var count=Math.min(30,Math.max(20,Math.round(W/48)));
+    while(flakes.length<count)flakes.push(make(true));
+    flakes.length=count;
+  }
+  function drawFlake(f,t){
+    var x=f.x+Math.sin(t*f.swaySpeed+f.phase)*f.sway;
+    ctx.globalAlpha=f.o;
+    if(f.crystal&&f.r>1.7){
+      ctx.strokeStyle='#f4f1e8';ctx.lineWidth=0.7;ctx.lineCap='round';
+      var a=f.r*1.5;
+      ctx.beginPath();
+      for(var i=0;i<3;i++){
+        var ang=i*Math.PI/3+f.phase*0.2;
+        var dx=Math.cos(ang)*a,dy=Math.sin(ang)*a;
+        ctx.moveTo(x-dx,f.y-dy);ctx.lineTo(x+dx,f.y+dy);
+      }
+      ctx.stroke();
+    }else{
+      ctx.fillStyle='#f4f1e8';
+      ctx.beginPath();ctx.arc(x,f.y,f.r,0,Math.PI*2);ctx.fill();
+    }
+  }
+  function frame(ts){
+    if(!running)return;
+    var dt=Math.min((ts-last)/1000,0.05);last=ts;
+    var t=ts/1000;
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<flakes.length;i++){
+      flakes[i].y+=flakes[i].vy*dt;
+      if(flakes[i].y>H+8)flakes[i]=make(false);
+      drawFlake(flakes[i],t);
+    }
+    ctx.globalAlpha=1;
+    raf=requestAnimationFrame(frame);
+  }
+  function start(){
+    if(running&&raf===null){last=performance.now();raf=requestAnimationFrame(frame);}
+  }
+  function stop(){
+    if(raf!==null){cancelAnimationFrame(raf);raf=null;}
+    ctx.clearRect(0,0,W,H);
+  }
+  toggle.addEventListener('click',function(){
+    running=!running;
+    toggle.setAttribute('aria-pressed',running?'true':'false');
+    toggle.setAttribute('aria-label',running?'雪の演出をオフにする':'雪の演出をオンにする');
+    canvas.style.display=running?'':'none';
+    if(running)start();else stop();
+  });
+  window.addEventListener('resize',resize);
+  resize();
+  start();
+})();
 </script>
 </body>
 </html>
