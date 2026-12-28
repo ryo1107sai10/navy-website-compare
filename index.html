@@ -414,14 +414,15 @@ footer a{color:var(--mut);border-bottom:1px solid rgba(194,160,94,.3)}
 
   function rand(min,max){return min+Math.random()*(max-min);}
   function flakeCount(){
-    return Math.max(20,Math.min(30,Math.round(width*height/65000)));
+    return Math.max(30,Math.min(40,Math.round(width/36)));
   }
   function makeFlake(anywhere){
+    var large=Math.random()<0.32;
     return {
       x:Math.random()*width,
-      y:anywhere?Math.random()*height:-8,
-      size:rand(2,5),
-      opacity:rand(0.25,0.5),
+      y:anywhere?Math.random()*height:-10,
+      size:large?rand(8,9):rand(4,7.2),
+      opacity:large?rand(0.52,0.68):rand(0.58,0.8),
       speed:rand(14,30),
       sway:rand(6,16),
       phase:Math.random()*Math.PI*2,
@@ -452,19 +453,28 @@ footer a{color:var(--mut);border-bottom:1px solid rgba(194,160,94,.3)}
     ctx.translate(x,f.y);
     ctx.rotate(f.rotation);
     ctx.globalAlpha=f.opacity;
-    ctx.strokeStyle='#eef4ff';
-    ctx.fillStyle='#eef4ff';
-    ctx.lineWidth=0.7;
+    ctx.strokeStyle='#e6f5ff';
+    ctx.fillStyle='#e6f5ff';
+    ctx.lineWidth=f.size>=8?1:0.8;
     ctx.lineCap='round';
     ctx.beginPath();
     for(var i=0;i<6;i++){
       var a=i*Math.PI/3;
       ctx.moveTo(0,0);
       ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);
+      if(f.size>=6.2){
+        var bx=Math.cos(a)*r*0.58;
+        var by=Math.sin(a)*r*0.58;
+        var branch=r*0.34;
+        ctx.moveTo(bx,by);
+        ctx.lineTo(bx+Math.cos(a-Math.PI/3)*branch,by+Math.sin(a-Math.PI/3)*branch);
+        ctx.moveTo(bx,by);
+        ctx.lineTo(bx+Math.cos(a+Math.PI/3)*branch,by+Math.sin(a+Math.PI/3)*branch);
+      }
     }
     ctx.stroke();
     ctx.beginPath();
-    ctx.arc(0,0,Math.max(0.45,r*0.28),0,Math.PI*2);
+    ctx.arc(0,0,Math.max(0.5,r*0.2),0,Math.PI*2);
     ctx.fill();
     ctx.restore();
   }
