@@ -41,6 +41,11 @@ svg{display:block}
 :focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
 button{font-family:inherit}
 
+/* ---------- back to comparison hub ---------- */
+.hub-back{background:var(--sky);border-bottom:1px solid var(--line)}
+.hub-back a{display:inline-block;padding:5px 0;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-decoration:none;line-height:1.6}
+.hub-back a:hover{color:var(--aqua-d);text-decoration:underline;text-underline-offset:3px}
+
 /* ---------- header ---------- */
 header{position:sticky;top:0;z-index:50;background:rgba(252,253,254,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .hd{display:flex;align-items:center;gap:22px;padding:11px 0}
@@ -97,19 +102,20 @@ nav a:hover{color:var(--aqua-d);border-bottom-color:var(--aqua)}
 .cover-lead{max-width:540px;font-size:14.5px;line-height:2.05;color:#e8f4fb}
 .cover-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-left:auto}
 @media(max-width:700px){
-  .cover-in{min-height:88svh;padding-top:24px}
+  .cover-in{min-height:calc(88svh - 64px);padding-top:14px}
   .issue-line .r{display:none}
-  .masthead{font-size:clamp(44px,13.5vw,64px)}
-  .masthead-sub{letter-spacing:.18em;font-size:10.5px}
-  .cover-mid{padding:22px 0 18px;align-items:flex-end}
+  .masthead{font-size:clamp(44px,13.5vw,64px);margin-top:4px}
+  .masthead-rule{margin-top:10px}
+  .masthead-sub{letter-spacing:.18em;font-size:10.5px;margin-top:9px}
+  .cover-mid{padding:12px 0 10px;align-items:flex-end}
   .cover-lines{max-width:222px}
-  .cover-lines li{padding:8px 0}
+  .cover-lines li{padding:7px 0}
   .cover-lines .cl-main{font-size:18px;letter-spacing:.03em;white-space:nowrap}
   .cover h1{font-size:26px;letter-spacing:.16em}
   .cover-ctas{margin-left:0;width:100%;flex-wrap:nowrap;gap:10px}
   .cover-ctas .btn{flex:1 1 0;min-width:0;padding:13px 6px;font-size:13px;letter-spacing:.02em;white-space:nowrap}
   .cover-ctas .hide-sm{display:none}
-  .cover-foot{padding:20px 0 30px;gap:18px}
+  .cover-foot{padding:14px 0 30px;gap:12px}
 }
 @media(max-width:380px){
   .cover-mid{gap:14px}
@@ -414,6 +420,10 @@ footer a:hover{color:var(--aqua2)}
 </style>
 </head>
 <body>
+
+<div class="hub-back">
+  <div class="wrap"><a href="https://ryo1107sai10.github.io/navy-website-compare/">← 5パターン比較に戻る</a></div>
+</div>
 
 <header>
   <div class="wrap hd">
