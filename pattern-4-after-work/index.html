@@ -28,6 +28,8 @@ body{margin:0;background:var(--paper);color:var(--ink);
   line-height:1.9;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit}
+p{text-wrap:pretty}
+section[id]{scroll-margin-top:132px}
 .wrap{width:min(1160px,100% - 44px);margin-inline:auto}
 .ph{display:inline-block}
 
@@ -96,7 +98,7 @@ h1 .accent{box-shadow:inset 0 -.14em 0 var(--sky-pale)}
   .cover-actions{justify-self:start}
   .cover-visual{margin-inline:-22px}
   .cover-visual img{height:420px;min-height:0;object-position:62% center}
-  .cover-visual figcaption{padding-inline:22px}
+  .cover-visual figcaption{padding-inline:22px;flex-direction:column;gap:2px}
   .facts{grid-template-columns:1fr 1fr}
   .facts li{padding:16px 14px 16px 0}
   .facts li:nth-child(3){border-left:0;padding-left:0}
@@ -147,7 +149,7 @@ h2{font-family:"Shippori Mincho B1",serif;font-weight:800;
 .reason .n{font-family:"Archivo",sans-serif;font-weight:700;font-size:15px;
   letter-spacing:.14em;color:var(--sky);padding-top:10px}
 .reason h3{margin:0;font-family:"Shippori Mincho B1",serif;font-weight:800;
-  font-size:clamp(23px,2.6vw,30px);line-height:1.6}
+  font-size:clamp(23px,2.6vw,30px);line-height:1.6;text-wrap:balance}
 .reason p{margin:6px 0 0;color:var(--ink2);font-size:15.5px;max-width:32em}
 @media(max-width:820px){
   .reason{grid-template-columns:52px 1fr;gap:8px 20px;padding:34px 0}
@@ -212,7 +214,7 @@ h2{font-family:"Shippori Mincho B1",serif;font-weight:800;
 .entry .time{font-family:"Archivo",sans-serif;font-weight:700;font-size:19px;
   line-height:1.4;color:var(--navy);padding-top:4px}
 .entry h3{margin:0;font-family:"Shippori Mincho B1",serif;font-weight:800;
-  font-size:22px;line-height:1.55}
+  font-size:22px;line-height:1.55;text-wrap:balance}
 .entry p{margin:4px 0 0;color:var(--ink2);font-size:15px;max-width:34em}
 @media(max-width:820px){
   .entry{grid-template-columns:96px 1fr;gap:6px 22px;padding:28px 0}
@@ -339,8 +341,8 @@ footer{background:var(--navy-deep);color:#8fb0d4;
 
 <section class="block voices-sec" id="solo"><div class="wrap">
 <div class="sec-head"><div class="no">02</div>
-<div><h2><span class="ph">1人で来る夜が、</span><br><span class="ph">いちばん気楽かもしれない。</span></h2></div></div>
-<p class="pull"><span class="ph">誰かを誘うほどでもない夜に、</span><span class="ph"><span class="hl">カウンターの端の席</span>が</span><span class="ph">ちょうどいい。</span></p>
+<div><h2><span class="ph">1人で来る夜が、</span><br><span class="ph">いちばん気楽</span><span class="ph">かもしれない。</span></h2></div></div>
+<p class="pull"><span class="ph">誰かを誘うほどでも</span><span class="ph">ない夜に、</span><span class="ph"><span class="hl">カウンターの端の席</span>が</span><span class="ph">ちょうどいい。</span></p>
 <p class="intro">まっすぐ帰るには少し物足りない。そんな夜に立ち寄れるのが、NAVY's BARです。「1人でも入りやすい」と口コミで繰り返し言われる理由を、その声のまま並べました。</p>
 <div class="voices">
 <div class="voice"><blockquote>気軽なのに居心地がいい</blockquote>
@@ -384,7 +386,7 @@ footer{background:var(--navy-deep);color:#8fb0d4;
 
 <section class="block evening" id="evening"><div class="wrap">
 <div class="sec-head"><div class="no">04</div>
-<div><h2><span class="ph">仕事帰りの60分は、</span><span class="ph">こう流れる。</span></h2>
+<div><h2><span class="ph">仕事帰りの</span><span class="ph">60分は、</span><span class="ph">こう流れる。</span></h2>
 <p>特別な準備はいりません。駅を出て、歩いて、座って、話して、帰る。それだけの手軽さが、この店の良さです。</p></div></div>
 <div>
 <article class="entry"><div class="time">19:00〜</div>
