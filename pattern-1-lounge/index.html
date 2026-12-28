@@ -59,7 +59,7 @@ nav .tel svg{width:14px;height:14px}
 .hero .inner{position:relative;z-index:2;width:100%}
 .hero .place{display:flex;align-items:center;gap:18px;color:var(--gold-l);font-family:var(--disp);font-size:14px;letter-spacing:.52em}
 .hero .place::before{content:"";width:56px;height:1px;background:var(--gold)}
-.hero h1{font-family:var(--disp);font-weight:500;font-size:clamp(56px,11vw,138px);line-height:1.02;letter-spacing:.045em;margin:14px 0 18px;text-shadow:0 2px 34px rgba(4,12,31,.55)}
+.hero h1{font-family:var(--disp);font-weight:500;font-size:clamp(42px,13vw,138px);white-space:nowrap;line-height:1.02;letter-spacing:.045em;margin:14px 0 18px;text-shadow:0 2px 34px rgba(4,12,31,.55)}
 .hero .sub{font-family:var(--mincho);font-size:clamp(16px,2.6vw,21px);font-weight:600;letter-spacing:.16em;line-height:2.1}
 .hero .sub em{font-style:normal;color:var(--gold-l)}
 .hero .strip{position:relative;z-index:2;margin-top:56px;border-top:1px solid var(--line);background:rgba(4,12,31,.5);backdrop-filter:blur(10px)}
@@ -75,9 +75,8 @@ nav .tel svg{width:14px;height:14px}
   .hero .place{font-size:11.5px;letter-spacing:.3em;gap:12px}
   .hero .place::before{width:30px}
   .hero .strip{margin-top:40px}
-  .hero .strip .item{padding-right:18px;margin-right:18px}
-  .hero .strip .item:nth-child(2){border-right:0}
-  .hero .strip .item:last-child{margin-top:6px}
+  .hero .strip .wrap{row-gap:12px}
+  .hero .strip .item{border-right:0;padding-right:0;margin-right:0}
 }
 
 /* ---------- facts: one editorial line ---------- */
@@ -98,10 +97,11 @@ nav .tel svg{width:14px;height:14px}
 
 /* ---------- interior ---------- */
 section{padding:132px 0}
-.head-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:70px;align-items:end}
+.head-grid{display:grid;grid-template-columns:.85fr 1.6fr;gap:56px;align-items:end}
 .head-grid .folio{font-family:var(--disp);font-style:italic;font-size:16px;color:var(--gold);letter-spacing:.34em;padding-bottom:14px}
 .head-grid .folio::after{content:"";display:block;width:64px;height:1px;background:var(--gold);margin-top:18px}
-h2.title{font-family:var(--mincho);font-weight:600;font-size:clamp(28px,4.4vw,44px);letter-spacing:.1em;line-height:1.8}
+h2.title{font-family:var(--mincho);font-weight:600;font-size:clamp(23px,3.6vw,42px);letter-spacing:.08em;line-height:1.8}
+@media(min-width:388px){h2.title .nb{white-space:nowrap}}
 .lede{color:#c2cbe0;font-size:15px;line-height:2.2;max-width:600px;margin-top:26px}
 @media(max-width:820px){.head-grid{grid-template-columns:1fr;gap:8px}.head-grid .folio{padding-bottom:0}}
 
@@ -114,6 +114,7 @@ h2.title{font-family:var(--mincho);font-weight:600;font-size:clamp(28px,4.4vw,44
 .duo .wide{margin-top:120px}
 .duo .wide img{width:100%;aspect-ratio:16/10;object-fit:cover}
 @media(max-width:820px){
+  .caption{font-size:10.5px;letter-spacing:.14em;gap:12px}
   .bleed{margin-top:52px}
   .bleed img{height:52vh;min-height:320px}
   .duo{grid-template-columns:1fr;gap:40px;margin-top:44px}
@@ -148,7 +149,7 @@ h2.title{font-family:var(--mincho);font-weight:600;font-size:clamp(28px,4.4vw,44
 .toggle button:hover{color:var(--ink);border-color:var(--gold-d)}
 .toggle button.on{color:var(--paper);background:var(--navy2);border-color:var(--navy2)}
 .coupon-amount{display:flex;align-items:baseline;justify-content:center;gap:12px;margin-top:44px}
-.coupon-amount .num{font-family:var(--disp);font-size:clamp(84px,15vw,128px);font-weight:500;line-height:.95;color:var(--navy2)}
+.coupon-amount .num{font-family:var(--disp);font-size:clamp(60px,15vw,128px);font-weight:500;line-height:.95;color:var(--navy2)}
 .coupon-amount .yen{font-family:var(--mincho);font-weight:600;font-size:24px}
 .coupon-amount .incl{font-size:12px;letter-spacing:.22em;color:var(--mut)}
 .coupon-when{font-family:var(--mincho);font-weight:600;font-size:16px;letter-spacing:.14em;margin-top:16px}
@@ -167,8 +168,12 @@ h2.title{font-family:var(--mincho);font-weight:600;font-size:clamp(28px,4.4vw,44
 @media(max-width:760px){
   .price-sec{padding:96px 0}
   .menu-in{padding:46px 24px 42px}
-  .menu h2{font-size:23px;letter-spacing:.08em}
-  .coupon-amount .incl{white-space:nowrap}
+  .menu .m-folio{font-size:13px;letter-spacing:.3em}
+  .menu h2{font-size:20px;letter-spacing:.06em}
+  .coupon-amount{gap:8px}
+  .coupon-amount .yen{font-size:20px}
+  .coupon-amount .incl{white-space:nowrap;font-size:11px}
+  .coupon-when{font-size:13.5px;letter-spacing:.08em}
   .toggle{gap:10px}
   .toggle button{font-size:13.5px;letter-spacing:.04em;padding:12px 8px;flex:1;white-space:nowrap}
   .price-list .k{font-size:14.5px}
@@ -217,7 +222,7 @@ h2.title{font-family:var(--mincho);font-weight:600;font-size:clamp(28px,4.4vw,44
 .cta h2{font-family:var(--mincho);font-weight:600;font-size:clamp(27px,5vw,42px);letter-spacing:.16em;line-height:1.9;margin:26px 0 16px}
 .cta p{color:#d3daec;font-size:14.5px;letter-spacing:.08em}
 .cta .big-tel{display:inline-flex;align-items:center;gap:18px;margin-top:54px;text-decoration:none;
-  font-family:var(--disp);font-size:clamp(36px,8vw,68px);font-weight:500;letter-spacing:.1em;color:var(--white);
+  font-family:var(--disp);font-size:clamp(32px,8vw,68px);font-weight:500;letter-spacing:.08em;color:var(--white);
   padding:4px 12px 16px;border-bottom:1px solid var(--gold);transition:color .3s;white-space:nowrap}
 .cta .big-tel:hover{color:var(--gold-l)}
 .cta .big-tel svg{width:26px;height:26px;color:var(--gold-l)}
