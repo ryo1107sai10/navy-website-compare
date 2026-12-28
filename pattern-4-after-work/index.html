@@ -530,18 +530,19 @@ footer{background:var(--navy-deep);color:#8fb0d4;
   var W=0,H=0,flakes=[],running=false,rafId=null,last=0;
   function rand(min,max){return min+Math.random()*(max-min);}
   function makeFlake(anywhere){
+    var large=Math.random()<0.38;
     return{
       x:Math.random()*W,
-      y:anywhere?Math.random()*H:-6,
-      r:rand(1,2.5),                 /* diameter 2–5px */
+      y:anywhere?Math.random()*H:-8,
+      r:large?rand(4,4.5):rand(2,3.5), /* diameter 8–9px for large crystals, 4–7px otherwise */
       speed:rand(12,28),             /* slow drift, px per second */
       swayAmp:rand(6,16),
       swayFreq:rand(0.25,0.6),
       phase:Math.random()*Math.PI*2,
-      alpha:rand(0.25,0.5),
+      alpha:large?rand(0.5,0.68):rand(0.62,0.8),
       spin:rand(-0.4,0.4),
       angle:Math.random()*Math.PI,
-      blue:Math.random()<0.55        /* pale blue reads on light bg, white on navy */
+      blue:Math.random()<0.65        /* pale blue reads on light bg, white on navy */
     };
   }
   function resize(){
@@ -549,7 +550,7 @@ footer{background:var(--navy-deep);color:#8fb0d4;
     W=window.innerWidth;H=window.innerHeight;
     canvas.width=W*dpr;canvas.height=H*dpr;
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    var count=W<640?20:26;           /* always roughly 20–30 flakes */
+    var count=W<640?30:38;           /* always roughly 30–40 flakes */
     if(flakes.length>count)flakes.length=count;
     while(flakes.length<count)flakes.push(makeFlake(true));
   }
@@ -559,15 +560,27 @@ footer{background:var(--navy-deep);color:#8fb0d4;
     ctx.translate(x,f.y);
     ctx.rotate(f.angle+t*f.spin);
     ctx.strokeStyle=f.blue
-      ?"rgba(125,185,232,"+f.alpha+")"
+      ?"rgba(96,165,222,"+f.alpha+")"
       :"rgba(255,255,255,"+f.alpha+")";
-    ctx.lineWidth=0.8;
+    ctx.lineWidth=f.r>=4?1.25:1;
     ctx.lineCap="round";
     ctx.beginPath();
-    for(var i=0;i<3;i++){
+    for(var i=0;i<6;i++){
       var a=i*Math.PI/3;
-      ctx.moveTo(-Math.cos(a)*f.r,-Math.sin(a)*f.r);
-      ctx.lineTo(Math.cos(a)*f.r,Math.sin(a)*f.r);
+      var tipX=Math.cos(a)*f.r,tipY=Math.sin(a)*f.r;
+      ctx.moveTo(0,0);
+      ctx.lineTo(tipX,tipY);
+      if(f.r>=3.4){
+        var baseX=Math.cos(a)*f.r*0.55,baseY=Math.sin(a)*f.r*0.55;
+        for(var side=-1;side<=1;side+=2){
+          var branchAngle=a+side*0.8;
+          ctx.moveTo(baseX,baseY);
+          ctx.lineTo(
+            baseX+Math.cos(branchAngle)*f.r*0.38,
+            baseY+Math.sin(branchAngle)*f.r*0.38
+          );
+        }
+      }
     }
     ctx.stroke();
     ctx.restore();
