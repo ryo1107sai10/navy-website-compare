@@ -6,7 +6,11 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>NAVY's BAR｜桜木町 マリンルックのガールズバー</title>
-<meta name="description" content="桜木町駅徒歩1分。マリンルック制服2パターン、在籍40名のNAVY's BAR。キャストランキング・推し登録・出勤チェック。">
+<meta name="description" content="NAVY's BAR 桜木町駅徒歩1分のマリンルックのガールズバー。60分3,000円、初回21:00まで2,000円（込）、19:00〜LAST・無休">
+<meta property="og:title" content="NAVY's BAR｜桜木町 マリンルックのガールズバー">
+<meta property="og:description" content="NAVY's BAR 桜木町駅徒歩1分のマリンルックのガールズバー。60分3,000円、初回21:00まで2,000円（込）、19:00〜LAST・無休">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b1e3a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
@@ -398,6 +402,15 @@ footer a:hover{color:var(--aqua2)}
 .bottombar .b2{background:var(--aqua);color:var(--navy2)}
 @media(min-width:900px){.bottombar{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.plate img,.uni-fig img{transition:none}}
+
+/* ---------- winter snow (subtle, readability first) ---------- */
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none}
+.snow-toggle{position:fixed;right:14px;bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:71;width:34px;height:34px;border-radius:50%;border:1px solid rgba(189,230,245,.5);background:rgba(4,18,46,.55);color:#eaf6fd;display:grid;place-items:center;cursor:pointer;opacity:.55;transition:opacity .2s;padding:0}
+.snow-toggle:hover,.snow-toggle:focus-visible{opacity:1}
+.snow-toggle[aria-pressed="false"]{opacity:.4}
+.snow-toggle[aria-pressed="false"]::after{content:"";position:absolute;left:6px;right:6px;top:50%;height:1.5px;background:#eaf6fd;transform:rotate(-45deg)}
+@media(min-width:900px){.snow-toggle{bottom:16px}}
+@media(prefers-reduced-motion:reduce){#snow,.snow-toggle{display:none}}
 </style>
 </head>
 <body>
@@ -716,6 +729,7 @@ footer a:hover{color:var(--aqua2)}
           <li>桜木町駅 徒歩1分</li>
           <li>19:00〜LAST（無休）｜60分 3,000円</li>
           <li>初回クーポン 21:00まで 2,000円（込）</li>
+          <li><a href="tel:070-6559-9501">070-6559-9501</a></li>
           <li><a href="https://www.pokepara.jp/kanagawa/m21/a10301/shop22388/" target="_blank" rel="noopener">ポケパラ店舗ページ</a></li>
         </ul>
       </div>
@@ -733,6 +747,11 @@ footer a:hover{color:var(--aqua2)}
     <a class="b2" href="https://www.pokepara.jp/kanagawa/m21/a10301/shop22388/" target="_blank" rel="noopener">ポケパラで出勤確認</a>
   </div>
 </div>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+<button type="button" class="snow-toggle" id="snowToggle" aria-pressed="true" aria-label="雪の演出をオフにする" title="雪の演出 オン／オフ">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M12 3l-2.2 2.4M12 3l2.2 2.4M12 21l-2.2-2.4M12 21l2.2-2.4"/></svg>
+</button>
 
 <script>
 var POKEPARA = "https://www.pokepara.jp/kanagawa/m21/a10301/shop22388/";
@@ -909,6 +928,118 @@ for(var s=0;s<sortBtns.length;s++){
 
 renderCast();
 renderOshi();
+</script>
+
+<script>
+/* Winter snow: few, small, slow, faint — text readability comes first.
+   Skipped entirely for prefers-reduced-motion; toggle in the corner. */
+(function(){
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var canvas = document.getElementById("snow");
+  var toggle = document.getElementById("snowToggle");
+  if(!canvas || !toggle) return;
+  var ctx = canvas.getContext("2d");
+  var W = 0, H = 0, flakes = [], raf = null, last = 0, running = false;
+
+  function makeFlake(anywhere){
+    var r = 1 + Math.random() * 1.5;               /* diameter 2–5px */
+    return {
+      x: Math.random() * W,
+      y: anywhere ? Math.random() * H : -6,
+      r: r,
+      speed: 11 + Math.random() * 17,              /* slow drift, px/s */
+      swayAmp: 8 + Math.random() * 16,
+      swayPhase: Math.random() * Math.PI * 2,
+      swaySpeed: 0.25 + Math.random() * 0.4,       /* rad/s */
+      rot: Math.random() * Math.PI,
+      rotSpeed: (Math.random() - 0.5) * 0.5,
+      alpha: 0.25 + Math.random() * 0.25,          /* 0.25–0.5 */
+      /* ice-blue reads faintly on white and pale on navy;
+         near-white flakes only show over dark areas — depth without glare */
+      tint: Math.random() < 0.62 ? "127,184,217" : "234,246,253"
+    };
+  }
+
+  function resize(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var count = W < 640 ? 20 : 26;                 /* always 20–30 flakes */
+    while(flakes.length < count) flakes.push(makeFlake(true));
+    flakes.length = count;
+  }
+
+  function drawFlake(f, t){
+    var x = f.x + Math.sin(f.swayPhase + t * f.swaySpeed) * f.swayAmp;
+    ctx.strokeStyle = "rgba(" + f.tint + "," + f.alpha + ")";
+    ctx.fillStyle = "rgba(" + f.tint + "," + f.alpha + ")";
+    if(f.r < 1.7){
+      ctx.beginPath();
+      ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      /* tiny six-arm crystal */
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      for(var i = 0; i < 3; i++){
+        var a = f.rot + i * Math.PI / 3;
+        var dx = Math.cos(a) * f.r, dy = Math.sin(a) * f.r;
+        ctx.moveTo(x - dx, f.y - dy);
+        ctx.lineTo(x + dx, f.y + dy);
+      }
+      ctx.stroke();
+    }
+  }
+
+  function frame(now){
+    if(!running) return;
+    var dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    var t = now / 1000;
+    ctx.clearRect(0, 0, W, H);
+    for(var i = 0; i < flakes.length; i++){
+      var f = flakes[i];
+      f.y += f.speed * dt;
+      f.rot += f.rotSpeed * dt;
+      if(f.y > H + 6){ flakes[i] = makeFlake(false); continue; }
+      drawFlake(f, t);
+    }
+    raf = requestAnimationFrame(frame);
+  }
+
+  function start(){
+    if(running || reduce.matches) return;
+    running = true;
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  }
+  function stop(){
+    running = false;
+    if(raf) cancelAnimationFrame(raf);
+    raf = null;
+    ctx.clearRect(0, 0, W, H);
+  }
+
+  toggle.addEventListener("click", function(){
+    var on = toggle.getAttribute("aria-pressed") !== "true";
+    toggle.setAttribute("aria-pressed", on ? "true" : "false");
+    toggle.setAttribute("aria-label", on ? "雪の演出をオフにする" : "雪の演出をオンにする");
+    if(on) start(); else stop();
+  });
+
+  if(reduce.addEventListener){
+    reduce.addEventListener("change", function(){
+      if(reduce.matches) stop();
+      else if(toggle.getAttribute("aria-pressed") === "true") start();
+    });
+  }
+  window.addEventListener("resize", resize);
+
+  resize();
+  start();
+})();
 </script>
 </body>
 </html>
