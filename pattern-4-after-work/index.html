@@ -6,7 +6,11 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>NAVY's BAR｜桜木町駅徒歩1分、仕事帰りにふらっと1杯</title>
-<meta name="description" content="桜木町駅徒歩1分。1人でも入りやすく、料金も分かりやすいNAVY's BAR。19:00〜LAST・無休、60分3,000円、初回21:00まで2,000円（込）。">
+<meta name="description" content="NAVY's BAR 桜木町駅徒歩1分、仕事帰りにふらっと1杯。60分3,000円、初回21:00まで2,000円（込）、19:00〜LAST・無休">
+<meta property="og:title" content="NAVY's BAR｜桜木町駅徒歩1分、仕事帰りにふらっと1杯">
+<meta property="og:description" content="NAVY's BAR 桜木町駅徒歩1分、仕事帰りにふらっと1杯。60分3,000円、初回21:00まで2,000円（込）、19:00〜LAST・無休">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b1e3a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Shippori+Mincho+B1:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
@@ -238,6 +242,14 @@ h2{font-family:"Shippori Mincho B1",serif;font-weight:800;
   text-decoration:none;border-bottom:2px solid var(--sky);
   padding:10px 0 6px;min-height:44px;margin-top:16px}
 .ext-link svg{width:15px;height:15px}
+.tel-link{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;
+  text-decoration:none;border-bottom:2px solid var(--sky);
+  padding:2px 0 7px;min-height:44px}
+.tel-link .tel-label{font-size:12px;font-weight:900;letter-spacing:.14em;
+  color:var(--muted);line-height:1.5}
+.tel-link .tel-number{font-family:"Archivo",sans-serif;font-weight:700;
+  font-size:21px;letter-spacing:.05em;line-height:1.35;color:var(--ink);white-space:nowrap}
+.tel-link:hover .tel-number{color:var(--navy)}
 .faq{border-top:2px solid var(--ink)}
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{cursor:pointer;font-family:"Shippori Mincho B1",serif;font-weight:800;
@@ -255,6 +267,14 @@ h2{font-family:"Shippori Mincho B1",serif;font-weight:800;
 .closing h2{color:#fff;font-size:clamp(34px,5vw,58px);margin:0 0 20px}
 .closing p{color:#cfe2f6;margin:0 auto 38px;max-width:36em;font-size:15.5px}
 .closing .btn{background:#fff;border-color:#fff;color:#081f42}
+.closing-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:16px}
+.closing .btn-tel{flex-direction:column;gap:1px;padding:10px 32px;
+  background:transparent;color:#fff;border-color:rgba(143,199,238,.65)}
+.closing .btn-tel:hover{border-color:#8fc7ee}
+.closing .btn-tel .tel-label{font-size:11.5px;font-weight:900;letter-spacing:.16em;
+  color:#8fc7ee;line-height:1.5}
+.closing .btn-tel .tel-number{font-family:"Archivo",sans-serif;font-weight:700;
+  font-size:21px;letter-spacing:.05em;line-height:1.35;white-space:nowrap}
 footer{background:var(--navy-deep);color:#8fb0d4;
   border-top:1px solid rgba(143,199,238,.25);
   padding:34px 0 calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -281,6 +301,30 @@ footer{background:var(--navy-deep);color:#8fb0d4;
   .bottom-bar .bb-price{background:#fff;color:#081f42;border-color:#fff}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+/* winter snow — subtle, never blocks reading or tapping */
+#snow-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:40;
+  pointer-events:none}
+.snow-toggle{position:fixed;right:16px;z-index:70;
+  bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 12px;min-height:34px;cursor:pointer;
+  font:inherit;font-size:12px;font-weight:700;letter-spacing:.08em;
+  color:var(--muted);background:var(--header-bg);
+  border:1px solid var(--line);border-radius:999px;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  opacity:.75;transition:opacity .18s ease,color .18s ease}
+.snow-toggle:hover,.snow-toggle:focus-visible{opacity:1;color:var(--ink)}
+.snow-toggle svg{width:14px;height:14px;flex:none}
+.snow-toggle[aria-pressed="false"]{opacity:.45}
+.snow-toggle[aria-pressed="false"] svg{opacity:.5}
+@media(max-width:760px){
+  .snow-toggle{right:12px;
+    bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media(prefers-reduced-motion:reduce){
+  #snow-canvas,.snow-toggle{display:none}
+}
 </style>
 </head>
 <body>
@@ -413,6 +457,7 @@ footer{background:var(--navy-deep);color:#8fb0d4;
 <tr><th>アクセス</th><td><b>桜木町駅から徒歩1分</b></td></tr>
 <tr><th>営業時間</th><td>19:00〜LAST</td></tr>
 <tr><th>定休日</th><td>無休</td></tr>
+<tr><th>電話</th><td><a class="tel-link" href="tel:070-6559-9501"><span class="tel-label">電話で予約・問い合わせ</span><span class="tel-number">070-6559-9501</span></a></td></tr>
 <tr><th>料金</th><td>60分 <b>3,000円</b><br>初回は21:00までのご来店で <b>2,000円（込）</b></td></tr>
 <tr><th>お支払い</th><td>カード可（JCB・VISA・MasterCard・AMEX）<br>インボイス登録店</td></tr>
 </table>
@@ -433,7 +478,10 @@ footer{background:var(--navy-deep);color:#8fb0d4;
 <section class="closing"><div class="wrap">
 <h2><span class="ph">今日の帰り道に、</span><span class="ph">1杯だけ。</span></h2>
 <p>桜木町駅徒歩1分、19:00〜LAST・無休。初回の方は21:00までのご来店で60分2,000円（込）。まずは気軽に、カウンターへどうぞ。</p>
+<div class="closing-actions">
 <a class="btn" href="#price">料金をもう一度確かめる</a>
+<a class="btn btn-tel" href="tel:070-6559-9501"><span class="tel-label">電話で予約・問い合わせ</span><span class="tel-number">070-6559-9501</span></a>
+</div>
 </div></section>
 </main>
 
@@ -449,6 +497,12 @@ footer{background:var(--navy-deep);color:#8fb0d4;
 <a class="bb-access" href="#access">アクセス・店舗情報</a>
 </div>
 
+<canvas id="snow-canvas" aria-hidden="true"></canvas>
+<button type="button" class="snow-toggle" id="snow-toggle" aria-pressed="true"
+  aria-label="雪の演出をオフにする" title="雪の演出 オン／オフ">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5"/></svg>
+雪</button>
+
 <script>
 (function(){
   var data={
@@ -463,6 +517,100 @@ footer{background:var(--navy-deep);color:#8fb0d4;
     tabRegular.setAttribute("aria-pressed",key==="regular"?"true":"false");}
   tabFirst.addEventListener("click",function(){show("first");});
   tabRegular.addEventListener("click",function(){show("regular");});
+})();
+</script>
+<script>
+(function(){
+  var canvas=document.getElementById("snow-canvas");
+  var toggle=document.getElementById("snow-toggle");
+  if(!canvas||!toggle)return;
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+  if(reduced.matches){canvas.remove();toggle.remove();return;}
+  var ctx=canvas.getContext("2d");
+  var W=0,H=0,flakes=[],running=false,rafId=null,last=0;
+  function rand(min,max){return min+Math.random()*(max-min);}
+  function makeFlake(anywhere){
+    return{
+      x:Math.random()*W,
+      y:anywhere?Math.random()*H:-6,
+      r:rand(1,2.5),                 /* diameter 2–5px */
+      speed:rand(12,28),             /* slow drift, px per second */
+      swayAmp:rand(6,16),
+      swayFreq:rand(0.25,0.6),
+      phase:Math.random()*Math.PI*2,
+      alpha:rand(0.25,0.5),
+      spin:rand(-0.4,0.4),
+      angle:Math.random()*Math.PI,
+      blue:Math.random()<0.55        /* pale blue reads on light bg, white on navy */
+    };
+  }
+  function resize(){
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    W=window.innerWidth;H=window.innerHeight;
+    canvas.width=W*dpr;canvas.height=H*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    var count=W<640?20:26;           /* always roughly 20–30 flakes */
+    if(flakes.length>count)flakes.length=count;
+    while(flakes.length<count)flakes.push(makeFlake(true));
+  }
+  function drawFlake(f,t){
+    var x=f.x+Math.sin(t*f.swayFreq+f.phase)*f.swayAmp;
+    ctx.save();
+    ctx.translate(x,f.y);
+    ctx.rotate(f.angle+t*f.spin);
+    ctx.strokeStyle=f.blue
+      ?"rgba(125,185,232,"+f.alpha+")"
+      :"rgba(255,255,255,"+f.alpha+")";
+    ctx.lineWidth=0.8;
+    ctx.lineCap="round";
+    ctx.beginPath();
+    for(var i=0;i<3;i++){
+      var a=i*Math.PI/3;
+      ctx.moveTo(-Math.cos(a)*f.r,-Math.sin(a)*f.r);
+      ctx.lineTo(Math.cos(a)*f.r,Math.sin(a)*f.r);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+  function frame(now){
+    if(!running)return;
+    var dt=Math.min((now-last)/1000,0.05);last=now;
+    var t=now/1000;
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<flakes.length;i++){
+      var f=flakes[i];
+      f.y+=f.speed*dt;
+      if(f.y>H+6)flakes[i]=makeFlake(false);
+      drawFlake(flakes[i],t);
+    }
+    rafId=requestAnimationFrame(frame);
+  }
+  function start(){
+    if(running)return;
+    running=true;last=performance.now();
+    rafId=requestAnimationFrame(frame);
+  }
+  function stop(){
+    running=false;
+    if(rafId)cancelAnimationFrame(rafId);
+    rafId=null;
+    ctx.clearRect(0,0,W,H);
+  }
+  toggle.addEventListener("click",function(){
+    var on=toggle.getAttribute("aria-pressed")==="true";
+    toggle.setAttribute("aria-pressed",on?"false":"true");
+    toggle.setAttribute("aria-label",on?"雪の演出をオンにする":"雪の演出をオフにする");
+    canvas.style.display=on?"none":"";
+    if(on)stop();else start();
+  });
+  if(reduced.addEventListener){
+    reduced.addEventListener("change",function(e){
+      if(e.matches){stop();canvas.style.display="none";toggle.style.display="none";}
+    });
+  }
+  window.addEventListener("resize",resize);
+  resize();
+  start();
 })();
 </script>
 </body>
