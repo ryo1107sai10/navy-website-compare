@@ -6,7 +6,11 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
 <title>NAVY's BAR｜桜木町駅徒歩1分のラウンジバー</title>
-<meta name="description" content="桜木町駅徒歩1分、花咲町モナコアベニュー8F。カウンター30席・エリア最大級の高級ラウンジのような空間。60分3,000円、初回クーポン21時まで2,000円（込）。">
+<meta name="description" content="NAVY's BAR 桜木町駅徒歩1分のラウンジバー。60分3,000円、初回21:00まで2,000円（込）、19:00〜LAST・無休">
+<meta property="og:title" content="NAVY's BAR｜桜木町駅徒歩1分のラウンジバー">
+<meta property="og:description" content="NAVY's BAR 桜木町駅徒歩1分のラウンジバー。60分3,000円、初回21:00まで2,000円（込）、19:00〜LAST・無休">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b1e3a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Shippori+Mincho+B1:wght@500;600;700&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
@@ -244,7 +248,20 @@ footer a{color:var(--gold-l);text-decoration:none;padding:6px 0;border-bottom:1p
 .bottombar svg{width:16px;height:16px}
 @media(min-width:900px){.bottombar{display:none}body{padding-bottom:0}}
 @media(max-width:760px){section{padding:92px 0}.wrap{padding:0 22px}.cta{padding:120px 0 112px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .bg img{animation:none}}
+
+/* ---------- winter snow (seasonal, subtle) ---------- */
+.snow-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+.snow-toggle{position:fixed;right:16px;z-index:60;width:36px;height:36px;border-radius:50%;
+  bottom:calc(58px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 14px);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  background:rgba(4,12,31,.55);border:1px solid var(--line);color:var(--gold-l);
+  backdrop-filter:blur(8px);opacity:.75;transition:opacity .3s,border-color .3s}
+.snow-toggle:hover{opacity:1;border-color:var(--gold)}
+.snow-toggle svg{width:17px;height:17px}
+.snow-toggle[aria-pressed="false"]{color:var(--mut-l);opacity:.5}
+.snow-toggle[aria-pressed="false"]:hover{opacity:.85}
+@media(min-width:900px){.snow-toggle{bottom:18px;right:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .bg img{animation:none}.snow-canvas,.snow-toggle{display:none}}
 </style>
 </head>
 <body>
@@ -257,7 +274,7 @@ footer a{color:var(--gold-l);text-decoration:none;padding:6px 0;border-bottom:1p
       <a href="#price">料金・初回クーポン</a>
       <a href="#access">アクセス</a>
     </div>
-    <a class="tel" href="tel:07065599501">
+    <a class="tel" href="tel:070-6559-9501">
       <svg class="ic" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.1-.45c.9.34 1.85.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
       070-6559-9501
     </a>
@@ -392,7 +409,7 @@ footer a{color:var(--gold-l);text-decoration:none;padding:6px 0;border-bottom:1p
           </div>
         </div>
 
-        <p class="price-note">クーポンのご利用方法や料金の詳細は、ご来店前にお電話（<a href="tel:07065599501">070-6559-9501</a>）でご確認いただけます。初めてである旨をお伝えください。</p>
+        <p class="price-note">クーポンのご利用方法や料金の詳細は、ご来店前にお電話（<a href="tel:070-6559-9501">070-6559-9501</a>）でご確認いただけます。初めてである旨をお伝えください。</p>
       </div>
     </div>
   </div>
@@ -437,7 +454,7 @@ footer a{color:var(--gold-l);text-decoration:none;padding:6px 0;border-bottom:1p
         <div class="row"><dt>最寄駅</dt><dd>桜木町駅 徒歩1分</dd></div>
         <div class="row"><dt>営業時間</dt><dd>19:00 ～ LAST<small>（無休）</small></dd></div>
         <div class="row"><dt>席数</dt><dd>カウンター30席</dd></div>
-        <div class="row"><dt>電話</dt><dd><a href="tel:07065599501">070-6559-9501</a></dd></div>
+        <div class="row"><dt>電話</dt><dd><a href="tel:070-6559-9501">070-6559-9501</a></dd></div>
       </dl>
     </div>
   </div>
@@ -449,7 +466,7 @@ footer a{color:var(--gold-l);text-decoration:none;padding:6px 0;border-bottom:1p
     <p class="en">Reservation</p>
     <h2><span class="nb">初めての夜は、</span><br><span class="nb">お電話一本から。</span></h2>
     <p>ご予約・空席のご確認・初回クーポンのご相談は、お気軽にどうぞ。</p>
-    <a class="big-tel" href="tel:07065599501">
+    <a class="big-tel" href="tel:070-6559-9501">
       <svg class="ic" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.1-.45c.9.34 1.85.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
       070-6559-9501
     </a>
@@ -471,11 +488,16 @@ footer a{color:var(--gold-l);text-decoration:none;padding:6px 0;border-bottom:1p
     <svg class="ic" viewBox="0 0 24 24"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg>
     初回クーポン
   </a>
-  <a class="call" href="tel:07065599501">
+  <a class="call" href="tel:070-6559-9501">
     <svg class="ic" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.1-.45c.9.34 1.85.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
     電話で予約
   </a>
 </div>
+
+<canvas class="snow-canvas" id="snow" aria-hidden="true"></canvas>
+<button type="button" class="snow-toggle" id="snow-toggle" aria-pressed="true" aria-label="雪の演出をオフにする" title="雪のオン・オフ">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20M20 16l-4-4 4-4M4 8l4 4-4 4M16 4l-4 4-4-4M8 20l4-4 4 4"/></svg>
+</button>
 
 <script>
 (function(){
@@ -507,6 +529,100 @@ footer a{color:var(--gold-l);text-decoration:none;padding:6px 0;border-bottom:1p
   function onScroll(){ nav.classList.toggle("solid", window.scrollY > 40); }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+})();
+</script>
+<script>
+(function(){
+  // Winter snow: small, sparse, faint, slow — readability first.
+  var mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var canvas = document.getElementById("snow");
+  var toggle = document.getElementById("snow-toggle");
+  if (!canvas || !toggle) return;
+  if (mq.matches) { canvas.remove(); toggle.remove(); return; }
+  var ctx = canvas.getContext("2d");
+  var W = 0, H = 0, flakes = [], raf = null, last = 0, on = true;
+
+  function count(){ return Math.max(20, Math.min(30, Math.round(W / 55))); }
+  function makeFlake(anywhere){
+    var d = 2 + Math.random() * 3;              // 2-5px across
+    return {
+      x: Math.random() * W,
+      y: anywhere ? Math.random() * H : -6,
+      r: d / 2,
+      a: 0.25 + Math.random() * 0.25,           // opacity 0.25-0.5
+      vy: 12 + Math.random() * 20,              // slow fall, px/s
+      sway: 6 + Math.random() * 14,             // sideways drift, px
+      phase: Math.random() * Math.PI * 2,
+      swaySpeed: 0.25 + Math.random() * 0.45,   // rad/s
+      rot: Math.random() * Math.PI,
+      rotSpeed: (Math.random() - 0.5) * 0.25
+    };
+  }
+  function resize(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = count();
+    while (flakes.length < n) flakes.push(makeFlake(true));
+    flakes.length = n;
+  }
+  function drawFlake(f, t){
+    var x = f.x + Math.sin(f.phase + t * f.swaySpeed) * f.sway;
+    ctx.save();
+    ctx.translate(x, f.y);
+    ctx.globalAlpha = f.a;
+    if (f.r >= 1.8) {
+      // Larger flakes get a tiny six-arm crystal; smaller ones stay soft dots.
+      ctx.rotate(f.rot);
+      ctx.strokeStyle = "#f2f6ff";
+      ctx.lineWidth = 0.7;
+      ctx.beginPath();
+      for (var i = 0; i < 3; i++) {
+        var ang = i * Math.PI / 3;
+        var dx = Math.cos(ang) * f.r, dy = Math.sin(ang) * f.r;
+        ctx.moveTo(-dx, -dy); ctx.lineTo(dx, dy);
+      }
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = "#f2f6ff";
+      ctx.beginPath();
+      ctx.arc(0, 0, f.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+  function frame(ts){
+    if (!on) return;
+    var dt = Math.min((ts - last) / 1000, 0.05) || 0.016;
+    last = ts;
+    var t = ts / 1000;
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.y += f.vy * dt;
+      f.rot += f.rotSpeed * dt;
+      if (f.y > H + 6) { flakes[i] = makeFlake(false); continue; }
+      drawFlake(f, t);
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function start(){ if (raf === null) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function stop(){ if (raf !== null) { cancelAnimationFrame(raf); raf = null; } ctx.clearRect(0, 0, W, H); }
+
+  toggle.addEventListener("click", function(){
+    on = !on;
+    toggle.setAttribute("aria-pressed", on ? "true" : "false");
+    toggle.setAttribute("aria-label", on ? "雪の演出をオフにする" : "雪の演出をオンにする");
+    if (on) start(); else stop();
+  });
+  window.addEventListener("resize", resize);
+  if (mq.addEventListener) mq.addEventListener("change", function(e){
+    if (e.matches) { on = false; stop(); canvas.style.display = "none"; toggle.style.display = "none"; }
+  });
+  resize();
+  start();
 })();
 </script>
 </body>
